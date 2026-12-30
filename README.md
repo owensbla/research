@@ -1,6 +1,7 @@
 # `owensbla/research`
 
-> **Personal research archive (read-only):** This repository is my personal public log of local ML systems, Apple Silicon Metal, mechanistic interpretability, and agent-memory experiments published for reference. **External pull requests, issues, and outside contributions are not accepted.** Read, reproduce, or fork freely under [Apache-2.0](LICENSE).
+> [!WARNING]
+> **PSA (read-only curiosity dump):** This repo is a dumping ground for topics way over my head that my curiosity pulls me into exploring with coding agents. Everything here (code, experiments, figures, and writeups) is agentic, human-guided exploration, not peer-reviewed research. Expect small tests, rough edges, and mistakes; verify anything you care about yourself. **External PRs, issues, and outside contributions are not accepted**; read, reproduce, or fork freely under [Apache-2.0](LICENSE).
 
 Local ML systems, Apple Silicon Metal kernels, visual mechanistic interpretability, weight-space programming (WSP), post-training stability, and hybrid symbolic-neural agent memory research built around `b4d` (a zero-dependency pure-Rust and Apple Metal inference and LoRA training engine) and `hull` (a static shader prover and visual renderer).
 
