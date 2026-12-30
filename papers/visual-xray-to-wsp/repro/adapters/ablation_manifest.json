@@ -1,0 +1,139 @@
+{
+  "helium_no_early_8": {
+    "layers": [
+      15,
+      19,
+      23,
+      27,
+      31,
+      35,
+      39,
+      51
+    ],
+    "num_sites": 8,
+    "num_tensors": 16,
+    "bytes": 174262,
+    "per_site_frobenius_norms": {
+      "L15.o_proj": 0.918343,
+      "L19.o_proj": 0.732838,
+      "L23.o_proj": 0.751356,
+      "L27.o_proj": 0.823222,
+      "L31.o_proj": 0.946973,
+      "L35.o_proj": 0.502585,
+      "L39.o_proj": 0.466206,
+      "L51.gate_proj": 0.358983
+    },
+    "sum_frobenius_norm": 5.500506
+  },
+  "helium_safe_7": {
+    "layers": [
+      15,
+      19,
+      23,
+      27,
+      31,
+      35,
+      39
+    ],
+    "num_sites": 7,
+    "num_tensors": 14,
+    "bytes": 152472,
+    "per_site_frobenius_norms": {
+      "L15.o_proj": 0.918343,
+      "L19.o_proj": 0.732838,
+      "L23.o_proj": 0.751356,
+      "L27.o_proj": 0.823222,
+      "L31.o_proj": 0.946973,
+      "L35.o_proj": 0.502585,
+      "L39.o_proj": 0.466206
+    },
+    "sum_frobenius_norm": 5.141523
+  },
+  "helium_b5b6_4": {
+    "layers": [
+      27,
+      31,
+      35,
+      39
+    ],
+    "num_sites": 4,
+    "num_tensors": 8,
+    "bytes": 87123,
+    "per_site_frobenius_norms": {
+      "L27.o_proj": 0.823222,
+      "L31.o_proj": 0.946973,
+      "L35.o_proj": 0.502585,
+      "L39.o_proj": 0.466206
+    },
+    "sum_frobenius_norm": 2.738986
+  },
+  "danger_only_4": {
+    "layers": [
+      3,
+      7,
+      11,
+      51
+    ],
+    "num_sites": 4,
+    "num_tensors": 8,
+    "bytes": 87125,
+    "per_site_frobenius_norms": {
+      "L11.o_proj": 1.528509,
+      "L03.o_proj": 0.557191,
+      "L51.gate_proj": 0.358983,
+      "L07.o_proj": 0.53647
+    },
+    "sum_frobenius_norm": 2.981153
+  },
+  "orth_b5b6_4": {
+    "layers": [
+      27,
+      31,
+      35,
+      39
+    ],
+    "num_sites": 4,
+    "num_tensors": 8,
+    "bytes": 87333,
+    "per_site_frobenius_norms": {
+      "L27.o_proj": 0.823065,
+      "L31.o_proj": 0.94707,
+      "L35.o_proj": 0.502613,
+      "L39.o_proj": 0.466178
+    },
+    "sum_frobenius_norm": 2.738927,
+    "source": "thinkingless_control (per-site norm-matched + Gram-Schmidt orthogonalized to helium_b5b6_4)",
+    "max_abs_cos_B_vs_helium_b5b6_4": 2.583e-05,
+    "max_per_site_rel_norm_err": 0.000191,
+    "site_verification": {
+      "L27.o_proj": {
+        "peft_frobenius_norm": 0.823222,
+        "orth_frobenius_norm": 0.823065,
+        "rel_norm_err": 0.000191,
+        "cos_B_vs_peft": -9.3e-07,
+        "cos_A_vs_peft": 0.828933
+      },
+      "L31.o_proj": {
+        "peft_frobenius_norm": 0.946973,
+        "orth_frobenius_norm": 0.94707,
+        "rel_norm_err": 0.000103,
+        "cos_B_vs_peft": -1.163e-05,
+        "cos_A_vs_peft": 0.909032
+      },
+      "L35.o_proj": {
+        "peft_frobenius_norm": 0.502585,
+        "orth_frobenius_norm": 0.502613,
+        "rel_norm_err": 5.7e-05,
+        "cos_B_vs_peft": 2.583e-05,
+        "cos_A_vs_peft": 0.722791
+      },
+      "L39.o_proj": {
+        "peft_frobenius_norm": 0.466206,
+        "orth_frobenius_norm": 0.466178,
+        "rel_norm_err": 5.9e-05,
+        "cos_B_vs_peft": 5.42e-06,
+        "cos_A_vs_peft": 0.86314
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+use "figures/raster"
+
+pub action render(t: i32) {
+  page()
+  rect(881, 189, 16, 16, 0xff646f00)
+  rect(881, 215, 16, 16, 0xffb7d578)
+  rect(881, 246, 16, 16, 0xff3250d6)
+  rect(881, 272, 16, 16, 0xffd8dfdf)
+  // Cumulative rank counts. The axis marks five-query boundaries.
+  for i in 0..30 {
+    let x = 256 + i * 20
+    let rank = select(0xffb7d578, 0xff646f00, i < i32(Data.value[0]))
+    rect(x + 1, 193, 18, 34, select(0xffd8dfdf, rank, i < i32(Data.value[1])))
+    rect(x + 1, 250, 18, 34, select(0xffd8dfdf, 0xff3250d6, i < i32(Data.value[2])))
+  }
+  rect(40, 326, 1120, 1, 0xffbcc8ca)
+  rect(644, 350, 1, 330, 0xffbcc8ca)
+  rect(40, 402, 16, 16, 0xffb16942)
+  rect(180, 402, 16, 16, 0xff768600)
+  ticks(180, 472, 64, 5, 149)
+  for i in 0..2 {
+    let y = 495 + i * 84
+    bar(180, y, i32(Data.value[3 + 2 * i] * 256.0 + 0.5), 0xffb16942)
+    bar(180, y + 25, i32(Data.value[4 + 2 * i] * 256.0 + 0.5), 0xff768600)
+  }
+  rect(680, 496, 480, 1, 0xffbcc8ca)
+  rect(680, 598, 480, 1, 0xffbcc8ca)
+  // Underline each count without masking the rank colors.
+  if t >= 0 and t < 60 {
+    let x = 257 + (t / 2) * 20
+    rect(x, 231, 18, 4, 0xff412d15)
+    rect(x, 288, 18, 4, 0xff412d15)
+  }
+  scan(180, 474, 256, 145, t, 60, 100)
+}

@@ -1,0 +1,69 @@
+{
+  "max_tokens_320_cap_flip": {
+    "fast_stock_capped_320": {
+      "pass1": 0.375,
+      "grounded_f1": 0.4,
+      "false_positives": 8,
+      "mean_gen_tokens": 278.5
+    },
+    "fast_stock_uncapped_off": {
+      "pass1": 0.75,
+      "grounded_f1": 0.7273,
+      "false_positives": 2,
+      "mean_gen_tokens": 602.1,
+      "max_gen_tokens": 1125,
+      "truncated_rollouts": 0
+    },
+    "deep_stock_capped_320": {
+      "pass1": 0.75,
+      "grounded_f1": 0.7857,
+      "false_positives": 5
+    },
+    "deep_stock_uncapped_low": {
+      "pass1": 0.9167,
+      "grounded_f1": 0.9091,
+      "false_positives": 0,
+      "mean_gen_tokens": 586.9,
+      "truncated_rollouts": 0
+    },
+    "uncapped_coding_all_arms_trunc_zero": true
+  },
+  "empty_assertion_blindspot": {
+    "empty_must_contain_any_ids": [
+      "gh-heldout-01",
+      "gh-heldout-02",
+      "gh-heldout-03",
+      "gh-heldout-04",
+      "gh-heldout-05",
+      "gh-heldout-06"
+    ],
+    "review_v1_off_headline_acc_pct": 100.0,
+    "review_v1_off_gh_strict_semantic_pct": 33.33,
+    "review_v2_low_gh_strict_semantic_pct": 50.0
+  },
+  "uncapped_turn_loop_pathology": {
+    "deep_blind_max_turns": 105,
+    "deep_blind_total_tokens": 5601021,
+    "deep_b4i_max_turns": 446,
+    "deep_b4i_total_tokens": 7236913
+  },
+  "oracle_falsified_ledger": {
+    "n_falsified": 7,
+    "n_verified_wins": 4,
+    "falsified": [
+      "kepler_euler: max_energy_err=4.2722e-01 > threshold 0.0001",
+      "kepler_verlet_dt0.01: max_energy_err=3.7283e-04 > threshold 0.0001",
+      "swe_naive_lf: lake_at_rest_err=6.2115e-02 > threshold 1e-06",
+      "kv8x_recency: 8x KV needle L2=2.757521 > threshold 0.05",
+      "kv8x_sink4_recency12: 8x KV needle L2=2.757521 > threshold 0.05",
+      "kv8x_deltas_gdn_unweighted: 8x KV needle L2=0.103085 > threshold 0.05",
+      "kv8x_deltakv_contrastive_unweighted: 8x KV needle L2=0.103085 > threshold 0.05"
+    ],
+    "verified_wins": [
+      "kepler_rk4: max_energy_err=7.6294e-06 <= 0.0001",
+      "kepler_yoshida4: max_energy_err=9.4175e-06 <= 0.0001 (WGSL peak=12<=64)",
+      "swe_audusse_hll_wb: lake_err=0.0000e+00, mass_err=1.4088e-06 (WGSL peak=22<=64)",
+      "kv8x_deltas_am_mass_reweighted: 8x KV needle L2=1.551164e-06 <= 0.05"
+    ]
+  }
+}

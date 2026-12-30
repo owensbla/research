@@ -1,0 +1,1934 @@
+{
+  "b4g_track1b_glimmer30b": {
+    "stock_general_ppl_historical": {
+      "value": 5.8448,
+      "evidence_status": "historical_external_log",
+      "note": "Stock Muse-Glimmer-1.5-30B-INT4 general perplexity from external training/eval summary log."
+    },
+    "hull_hard": {
+      "n_tasks": 24,
+      "stock": {
+        "pass1": 0.375,
+        "pass4": 0.5833333333333334
+      },
+      "lora_muon_fixed": {
+        "pass1": 0.625,
+        "pass4": 0.625,
+        "eval_ppl": 5.817312878592173
+      },
+      "b4g_isdpo": {
+        "pass1": 0.5,
+        "pass4": 0.6666666666666666,
+        "eval_ppl": 5.419426133903467,
+        "global_layers": 10,
+        "prefix_len": 252
+      },
+      "stacked_unweighted_armD": {
+        "pass1": 0.375,
+        "pass4": 0.5833333333333334
+      }
+    },
+    "rust_metal": {
+      "n_tasks": 24,
+      "rust_metal_pass4_variant": "L15..51 zero-init .b4g",
+      "stock": {
+        "pass1": 0.4166666666666667,
+        "pass4": 0.4583333333333333
+      },
+      "lora_muon": {
+        "pass1": 0.5416666666666666,
+        "pass4": 0.5833333333333334,
+        "eval_ppl": 5.8586119082990376
+      },
+      "b4g_isdpo": {
+        "pass1": 0.5416666666666666,
+        "pass4": 0.6666666666666666,
+        "eval_ppl": 5.354923796640309
+      },
+      "stacked_unweighted_armD": {
+        "pass1": 0.5,
+        "pass4": 0.7916666666666666
+      }
+    }
+  },
+  "b4g_layer_ablation_monorepo": {
+    "v1_doc_seeded_L3_51": {
+      "global_layers": 13,
+      "prefix_len": 216,
+      "eval_ppl": 17.091396108838474,
+      "pass1": 0.5833,
+      "pass3": 0.9167
+    },
+    "v2_zero_init_L15_51": {
+      "global_layers": 10,
+      "prefix_len": 128,
+      "eval_ppl": 5.8339691047877285,
+      "pass1": 0.75,
+      "pass3": 0.9583
+    },
+    "v1_to_v2_confounds": [
+      "layer_placement_L3_51_vs_L15_51",
+      "initialization_doc_seeded_vs_zero_init",
+      "prefix_slot_count_216_vs_128",
+      "unshuffled_RC_first_CE_cursor_in_v1",
+      "eval_max_tokens_320_cap"
+    ],
+    "gated_stack_v2_8task": {
+      "stock": {
+        "pass1": 2,
+        "pass4": 7,
+        "ok_total": 16,
+        "n_tasks": 8,
+        "tokens": 6249,
+        "agg_tok_s": 41.5,
+        "wall_sec": 152.8
+      },
+      "single_b4g_v2": {
+        "pass1": 5,
+        "pass4": 8,
+        "ok_total": 19,
+        "n_tasks": 8,
+        "tokens": 6501,
+        "agg_tok_s": 28.9,
+        "wall_sec": 226.8
+      },
+      "gated_stack_v2": {
+        "pass1": 5,
+        "pass4": 8,
+        "ok_total": 19,
+        "n_tasks": 8,
+        "tokens": 6441,
+        "agg_tok_s": 31.1,
+        "wall_sec": 209.3
+      }
+    },
+    "kernel_speedup": {
+      "v1_us": 610.2,
+      "v2_us": 121.2,
+      "speedup_x": 5.03,
+      "max_bf16_diff": 0.0
+    }
+  },
+  "diversity_audit_496": {
+    "config": {
+      "k": 4,
+      "seeds": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "review_n_prompts": 28,
+      "ghost_n_prompts": 20,
+      "total_requests": 496,
+      "evidence_status": "archived_verified_aggregates_scrubbed_of_host_and_raw_outputs"
+    },
+    "diversity_summary": {
+      "review_n_prompts": 20,
+      "ghost_n_prompts": 20,
+      "review_v1_valid_delta_pct": -25.6,
+      "ghost_all_delta_pct": 32.9,
+      "ghost_valid_delta_pct": 19.6,
+      "review_v2_k2_ead_before": 0.7229,
+      "review_v2_k2_ead_after": 0.7422,
+      "ead_definition": "Expectation-Adjusted Distinct N-grams (EAD, averaged over n=1..4; length-adjusted distinct n-gram diversity adapted from arXiv:2604.16027).",
+      "part_c_baseline_probe_calls": 0,
+      "part_c_v2_probe_calls": 3,
+      "rust_metal_pass4_variant": "L15..51 zero-init .b4g",
+      "track1b_n_tasks": 24
+    },
+    "review_all_28": {
+      "review_off": {
+        "n_prompts": 28,
+        "n_verdict_prompts": 22,
+        "acc_at_1": 0.9911,
+        "pass_at_4": 1.0,
+        "verdict_acc_at_1": 1.0,
+        "verdict_mv_at_4": 1.0,
+        "exact_dup_pair_rate": 0.3214,
+        "ead_mean_1_4": 0.4097,
+        "D_a_tfidf": 0.2752,
+        "D_c_tfidf_uncond": 0.2765,
+        "D_c_tfidf_cond": 0.2765,
+        "V_a_tfidf": 1.9287,
+        "V_c_tfidf_uncond": 1.9165,
+        "V_c_tfidf_cond": 1.9165,
+        "prompts_with_ge2_correct": 28,
+        "mean_words": 21.4,
+        "mean_wall_s_per_sample": 3.208
+      },
+      "review_low": {
+        "n_prompts": 28,
+        "n_verdict_prompts": 22,
+        "acc_at_1": 0.4464,
+        "pass_at_4": 0.6071,
+        "verdict_acc_at_1": 0.3409,
+        "verdict_mv_at_4": 0.3182,
+        "exact_dup_pair_rate": 0.6071,
+        "ead_mean_1_4": 0.3182,
+        "D_a_tfidf": 0.7147,
+        "D_c_tfidf_uncond": 0.1304,
+        "D_c_tfidf_cond": 0.2808,
+        "V_a_tfidf": 3.1467,
+        "V_c_tfidf_uncond": 1.0008,
+        "V_c_tfidf_cond": 1.8479,
+        "prompts_with_ge2_correct": 13,
+        "mean_words": 9.6,
+        "mean_wall_s_per_sample": 4.522
+      },
+      "deep_low": {
+        "n_prompts": 28,
+        "n_verdict_prompts": 22,
+        "acc_at_1": 0.7768,
+        "pass_at_4": 0.8929,
+        "verdict_acc_at_1": 0.7841,
+        "verdict_mv_at_4": 0.7727,
+        "exact_dup_pair_rate": 0.2381,
+        "ead_mean_1_4": 0.5586,
+        "D_a_tfidf": 0.4417,
+        "D_c_tfidf_uncond": 0.3377,
+        "D_c_tfidf_cond": 0.4111,
+        "V_a_tfidf": 2.5187,
+        "V_c_tfidf_uncond": 1.9702,
+        "V_c_tfidf_cond": 2.3116,
+        "prompts_with_ge2_correct": 23,
+        "mean_words": 23.6,
+        "mean_wall_s_per_sample": 12.244
+      }
+    },
+    "review_low_think_trap": {
+      "total_samples": 112,
+      "empty_content_samples": 59,
+      "empty_content_rate": 0.5268,
+      "nonempty_with_think_samples": 53,
+      "normal_acc_at_1": 0.4464,
+      "rescued_acc_at_1": 0.9286,
+      "diff_empty_samples": 40,
+      "diff_total_samples": 40,
+      "empty_by_track": {
+        "turning_point_sparring": {
+          "empty": 1,
+          "total": 24
+        },
+        "turning_point_diff": {
+          "empty": 16,
+          "total": 16
+        },
+        "turning_point_handoff": {
+          "empty": 3,
+          "total": 8
+        },
+        "gh_heldout_buggy": {
+          "empty": 24,
+          "total": 24
+        },
+        "clean_restraint": {
+          "empty": 6,
+          "total": 24
+        },
+        "handoff_audit": {
+          "empty": 9,
+          "total": 16
+        }
+      }
+    },
+    "review_nontrivial_20": {
+      "review_off": {
+        "acc_at_1": 0.9875,
+        "pass_at_4": 1.0,
+        "ead_mean_1_4": 0.4979,
+        "ead_2": 0.4949,
+        "ead_3": 0.5516,
+        "distinct_2": 0.4852,
+        "distinct_3": 0.5435,
+        "exact_dup_pair_rate": 0.05,
+        "D_a_tfidf": 0.3977,
+        "D_c_tfidf_uncond": 0.3996,
+        "D_c_tfidf_cond": 0.3996,
+        "V_a_tfidf": 2.3361,
+        "V_c_tfidf_uncond": 2.3187,
+        "V_c_tfidf_cond": 2.3187,
+        "D_a_shingle": 0.3118,
+        "D_c_shingle_uncond": 0.3133,
+        "D_c_shingle_cond": 0.3133,
+        "V_a_shingle": 2.0746,
+        "V_c_shingle_uncond": 2.0629,
+        "V_c_shingle_cond": 2.0629,
+        "prompts_with_ge2_correct": 20
+      },
+      "review_low": {
+        "acc_at_1": 0.9625,
+        "pass_at_4": 1.0,
+        "ead_mean_1_4": 0.5356,
+        "ead_2": 0.5359,
+        "ead_3": 0.5953,
+        "distinct_2": 0.5251,
+        "distinct_3": 0.5861,
+        "exact_dup_pair_rate": 0.025,
+        "D_a_tfidf": 0.43,
+        "D_c_tfidf_uncond": 0.4289,
+        "D_c_tfidf_cond": 0.4289,
+        "V_a_tfidf": 2.4794,
+        "V_c_tfidf_uncond": 2.3968,
+        "V_c_tfidf_cond": 2.3968,
+        "D_a_shingle": 0.3421,
+        "D_c_shingle_uncond": 0.3414,
+        "D_c_shingle_cond": 0.3414,
+        "V_a_shingle": 2.2039,
+        "V_c_shingle_uncond": 2.1362,
+        "V_c_shingle_cond": 2.1362,
+        "prompts_with_ge2_correct": 20
+      },
+      "deep_low": {
+        "acc_at_1": 0.825,
+        "pass_at_4": 0.95,
+        "ead_mean_1_4": 0.6319,
+        "ead_2": 0.638,
+        "ead_3": 0.7246,
+        "distinct_2": 0.6242,
+        "distinct_3": 0.7125,
+        "exact_dup_pair_rate": 0.0833,
+        "D_a_tfidf": 0.5218,
+        "D_c_tfidf_uncond": 0.4832,
+        "D_c_tfidf_cond": 0.5369,
+        "V_a_tfidf": 2.8046,
+        "V_c_tfidf_uncond": 2.4879,
+        "V_c_tfidf_cond": 2.7088,
+        "D_a_shingle": 0.4236,
+        "D_c_shingle_uncond": 0.3819,
+        "D_c_shingle_cond": 0.4244,
+        "V_a_shingle": 2.4777,
+        "V_c_shingle_uncond": 2.2018,
+        "V_c_shingle_cond": 2.3909,
+        "prompts_with_ge2_correct": 18
+      }
+    },
+    "ghost_20": {
+      "ghost_lora": {
+        "n_prompts": 20,
+        "adherence_rate": 0.975,
+        "lowercase_start_rate": 1.0,
+        "zero_em_dash_rate": 1.0,
+        "zero_slop_rate": 0.975,
+        "concise_rate": 1.0,
+        "mean_words": 28.8,
+        "gold_mean_words": 33.4,
+        "mean_len_ratio": 0.887,
+        "neg_contraction_no_apos_rate": 0.875,
+        "neg_contraction_counts": {
+          "no_apos": 28,
+          "with_apos": 4
+        },
+        "mean_wall_s_per_sample": 1.564,
+        "exact_dup_pair_rate": 0.0,
+        "ead_mean_1_4": 0.6645,
+        "D_a_tfidf": 0.5276,
+        "D_c_tfidf_uncond": 0.5274,
+        "D_c_tfidf_cond": 0.5274,
+        "V_a_tfidf": 2.9418,
+        "V_c_tfidf_uncond": 2.9003,
+        "V_c_tfidf_cond": 2.9003,
+        "V_a_shingle": 2.6472,
+        "V_c_shingle_uncond": 2.61,
+        "V_c_shingle_cond": 2.61,
+        "prompts_with_ge2_correct": 20
+      },
+      "fast_stock": {
+        "n_prompts": 20,
+        "adherence_rate": 0.8375,
+        "lowercase_start_rate": 1.0,
+        "zero_em_dash_rate": 1.0,
+        "zero_slop_rate": 0.9375,
+        "concise_rate": 0.8625,
+        "mean_words": 60.0,
+        "gold_mean_words": 33.4,
+        "mean_len_ratio": 1.927,
+        "neg_contraction_no_apos_rate": 0.6774,
+        "neg_contraction_counts": {
+          "no_apos": 21,
+          "with_apos": 10
+        },
+        "mean_wall_s_per_sample": 2.349,
+        "exact_dup_pair_rate": 0.0,
+        "ead_mean_1_4": 0.6013,
+        "D_a_tfidf": 0.4654,
+        "D_c_tfidf_uncond": 0.3969,
+        "D_c_tfidf_cond": 0.441,
+        "V_a_tfidf": 2.7354,
+        "V_c_tfidf_uncond": 2.2481,
+        "V_c_tfidf_cond": 2.4979,
+        "V_a_shingle": 2.3346,
+        "V_c_shingle_uncond": 1.9575,
+        "V_c_shingle_cond": 2.175,
+        "prompts_with_ge2_correct": 18
+      }
+    },
+    "part_c_6bug_ab": {
+      "arm1_review_std": {
+        "model": "b4d/review",
+        "wall_s": 289.28,
+        "output_chars": 2491,
+        "turns": 2,
+        "read_calls": 3,
+        "bash_calls": 0,
+        "custom_probe_calls": 0,
+        "usage": {
+          "input": 13392,
+          "output": 1981,
+          "cacheRead": 9151,
+          "totalTokens": 24524
+        },
+        "historical_manual_adjudication": {
+          "evidence_status": "historical_manual_adjudication",
+          "seeded_caught": 2.0,
+          "partial_caught": 0.5,
+          "probe_confirmed": 0,
+          "static_caught": 2,
+          "false_positives": 2,
+          "note": "Archived manual adjudication from original 6-bug fixture audit; not regenerated from telemetry alone."
+        }
+      },
+      "arm2_deep_std": {
+        "model": "b4d/deep:low",
+        "wall_s": 656.42,
+        "output_chars": 7797,
+        "turns": 7,
+        "read_calls": 4,
+        "bash_calls": 4,
+        "custom_probe_calls": 4,
+        "usage": {
+          "input": 19358,
+          "output": 7291,
+          "cacheRead": 112321,
+          "totalTokens": 138970
+        },
+        "historical_manual_adjudication": {
+          "evidence_status": "historical_manual_adjudication",
+          "seeded_caught": 4.0,
+          "partial_caught": 0.0,
+          "probe_confirmed": 3,
+          "static_caught": 1,
+          "false_positives": 2,
+          "note": "Archived manual adjudication from original 6-bug fixture audit; not regenerated from telemetry alone."
+        }
+      },
+      "arm3_review_probe": {
+        "model": "b4d/review",
+        "wall_s": 490.46,
+        "output_chars": 2688,
+        "turns": 9,
+        "read_calls": 3,
+        "bash_calls": 10,
+        "custom_probe_calls": 10,
+        "usage": {
+          "input": 14926,
+          "output": 5368,
+          "cacheRead": 130287,
+          "totalTokens": 150581
+        },
+        "historical_manual_adjudication": {
+          "evidence_status": "historical_manual_adjudication",
+          "seeded_caught": 4.0,
+          "partial_caught": 0.0,
+          "probe_confirmed": 3,
+          "static_caught": 1,
+          "false_positives": 1,
+          "note": "Archived manual adjudication from original 6-bug fixture audit; not regenerated from telemetry alone."
+        }
+      },
+      "arm4_deep_probe": {
+        "model": "b4d/deep:low",
+        "wall_s": 636.28,
+        "output_chars": 7608,
+        "turns": 7,
+        "read_calls": 4,
+        "bash_calls": 7,
+        "custom_probe_calls": 7,
+        "usage": {
+          "input": 19670,
+          "output": 7305,
+          "cacheRead": 122556,
+          "totalTokens": 149531
+        },
+        "historical_manual_adjudication": {
+          "evidence_status": "historical_manual_adjudication",
+          "seeded_caught": 4.0,
+          "partial_caught": 0.0,
+          "probe_confirmed": 3,
+          "static_caught": 1,
+          "false_positives": 1,
+          "note": "Archived manual adjudication from original 6-bug fixture audit; not regenerated from telemetry alone."
+        }
+      }
+    }
+  },
+  "uncapped_qwen4_verify": {
+    "fast_rust_metal_stock": {
+      "n_tasks": 24,
+      "k": 4,
+      "pass1_count": 14,
+      "pass1": 0.5833,
+      "passk_count": 16,
+      "passk": 0.6667,
+      "ok_total": 53,
+      "total_rollouts": 96,
+      "mean_gen_tokens": 451.1,
+      "max_gen_tokens": 1950,
+      "mean_tok_s": 82.1,
+      "truncated_rollouts": 0,
+      "unclosed_fences": 0
+    },
+    "fast_rust_metal_lora": {
+      "n_tasks": 24,
+      "k": 4,
+      "pass1_count": 12,
+      "pass1": 0.5,
+      "passk_count": 18,
+      "passk": 0.75,
+      "ok_total": 51,
+      "total_rollouts": 96,
+      "mean_gen_tokens": 452.0,
+      "max_gen_tokens": 2634,
+      "mean_tok_s": 84.5,
+      "truncated_rollouts": 0,
+      "unclosed_fences": 0
+    },
+    "fast_hull_hard_stock": {
+      "n_tasks": 24,
+      "k": 4,
+      "pass1_count": 8,
+      "pass1": 0.3333,
+      "passk_count": 10,
+      "passk": 0.4167,
+      "ok_total": 32,
+      "total_rollouts": 96,
+      "mean_gen_tokens": 292.2,
+      "max_gen_tokens": 877,
+      "mean_tok_s": 96.3,
+      "truncated_rollouts": 0,
+      "unclosed_fences": 0
+    },
+    "fast_hull_hard_lora": {
+      "n_tasks": 24,
+      "k": 4,
+      "pass1_count": 10,
+      "pass1": 0.4167,
+      "passk_count": 16,
+      "passk": 0.6667,
+      "ok_total": 48,
+      "total_rollouts": 96,
+      "mean_gen_tokens": 291.9,
+      "max_gen_tokens": 752,
+      "mean_tok_s": 137.4,
+      "truncated_rollouts": 0,
+      "unclosed_fences": 0
+    }
+  },
+  "monorepo_clean_uncapped_suiteA": {
+    "suiteA_uncapped_fast_off": {
+      "pass1": 0.75,
+      "grounded_f1": 0.7273,
+      "false_positives": 2,
+      "truncated_rollouts": 0,
+      "mean_gen_tokens": 602.1
+    },
+    "suiteA_uncapped_fast_low": {
+      "pass1": 0.625,
+      "grounded_f1": 0.6897,
+      "false_positives": 7,
+      "truncated_rollouts": 0,
+      "mean_gen_tokens": 2701.5
+    },
+    "suiteA_uncapped_deep_off": {
+      "pass1": 0.8333,
+      "grounded_f1": 0.8,
+      "false_positives": 0,
+      "truncated_rollouts": 0,
+      "mean_gen_tokens": 258.8
+    },
+    "suiteA_uncapped_deep_low": {
+      "pass1": 0.9167,
+      "grounded_f1": 0.9091,
+      "false_positives": 0,
+      "truncated_rollouts": 0,
+      "mean_gen_tokens": 586.9
+    },
+    "suiteA_uncapped_deep_existing_review": {
+      "pass1": 0.4583,
+      "grounded_f1": 0.48,
+      "false_positives": 7,
+      "truncated_rollouts": 0,
+      "mean_gen_tokens": 75.7
+    }
+  },
+  "rlvr_8arm_rtx4070_qwen3_4b": {
+    "model": "Qwen/Qwen3-4B",
+    "dataset": {
+      "rft_isdpo_rows": 14,
+      "dpo_pairs": 14,
+      "grpo_groups": 7,
+      "grpo_rollouts": 42,
+      "solved_tasks": 9,
+      "hull_hard_rows": 0,
+      "hull_hard_tasks_total": 24,
+      "hull_hard_mining_evidence_status": "historical_external_log",
+      "hull_hard_mining_note": "0/24 hull_hard training tasks solved in external rollout-mining log, yielding hull_hard_rows = 0.",
+      "rust_rows": 14,
+      "with_err_ctx": 12
+    },
+    "historical_external_log": {
+      "evidence_status": "historical_external_log",
+      "note": "Per-arm RTX 4070 training wall times recorded in external RLVR training logs; not stored in the compact eval results JSON.",
+      "train_time_s": {
+        "stock": null,
+        "rft": 31.2,
+        "dpo_rev": 65.0,
+        "isdpo": 41.0,
+        "isdpo_kl": 47.4,
+        "grpo_nokl": 97.0,
+        "grpo_cliphigher": 97.2,
+        "dr_grpo_cliphigher": 93.3
+      }
+    },
+    "arms": {
+      "stock": {
+        "trunc": 1,
+        "ppl": 18.1384,
+        "all_pass1_pct": 5.6,
+        "all_pass4_pct": 8.3,
+        "rust_pass1_pct": 16.7,
+        "rust_pass4_pct": 16.7,
+        "hh_pass4_pct": 4.2,
+        "v_c": 1.1127,
+        "d_c_struct": 0.0,
+        "ead_c": 0.2082
+      },
+      "rft": {
+        "trunc": 0,
+        "ppl": 17.7558,
+        "all_pass1_pct": 5.6,
+        "all_pass4_pct": 8.3,
+        "rust_pass1_pct": 16.7,
+        "rust_pass4_pct": 16.7,
+        "hh_pass4_pct": 4.2,
+        "v_c": 1.1875,
+        "d_c_struct": 0.1422,
+        "ead_c": 0.2137
+      },
+      "dpo_rev": {
+        "trunc": 1,
+        "ppl": 18.0678,
+        "all_pass1_pct": 5.6,
+        "all_pass4_pct": 5.6,
+        "rust_pass1_pct": 16.7,
+        "rust_pass4_pct": 16.7,
+        "hh_pass4_pct": 0.0,
+        "v_c": 1.0,
+        "d_c_struct": 0.0,
+        "ead_c": 0.1986
+      },
+      "isdpo": {
+        "trunc": 1,
+        "ppl": 17.2431,
+        "all_pass1_pct": 5.6,
+        "all_pass4_pct": 5.6,
+        "rust_pass1_pct": 16.7,
+        "rust_pass4_pct": 16.7,
+        "hh_pass4_pct": 0.0,
+        "v_c": 1.1127,
+        "d_c_struct": 0.0,
+        "ead_c": 0.2082
+      },
+      "isdpo_kl": {
+        "trunc": 2,
+        "ppl": 17.1733,
+        "all_pass1_pct": 5.6,
+        "all_pass4_pct": 5.6,
+        "rust_pass1_pct": 16.7,
+        "rust_pass4_pct": 16.7,
+        "hh_pass4_pct": 0.0,
+        "v_c": 1.0,
+        "d_c_struct": 0.0,
+        "ead_c": 0.1986
+      },
+      "grpo_nokl": {
+        "trunc": 2,
+        "ppl": 17.9672,
+        "all_pass1_pct": 8.3,
+        "all_pass4_pct": 11.1,
+        "rust_pass1_pct": 25.0,
+        "rust_pass4_pct": 25.0,
+        "hh_pass4_pct": 4.2,
+        "v_c": 1.0,
+        "d_c_struct": 0.0,
+        "ead_c": 0.2232
+      },
+      "grpo_cliphigher": {
+        "trunc": 2,
+        "ppl": 18.0178,
+        "all_pass1_pct": 8.3,
+        "all_pass4_pct": 8.3,
+        "rust_pass1_pct": 25.0,
+        "rust_pass4_pct": 25.0,
+        "hh_pass4_pct": 0.0,
+        "v_c": 1.0742,
+        "d_c_struct": 0.1357,
+        "ead_c": 0.2081
+      },
+      "dr_grpo_cliphigher": {
+        "trunc": 0,
+        "ppl": 17.9665,
+        "all_pass1_pct": 8.3,
+        "all_pass4_pct": 8.3,
+        "rust_pass1_pct": 25.0,
+        "rust_pass4_pct": 25.0,
+        "hh_pass4_pct": 0.0,
+        "v_c": 1.0742,
+        "d_c_struct": 0.1357,
+        "ead_c": 0.2081
+      }
+    }
+  },
+  "review_v2_recovery": {
+    "closure_metric_definition": "Three distinct events: (1) zero server EOS rescue (native_cot_closure_pct = 100 * (28 - rescued_count) / 28 = 100.0% on review_v2 effort=low, 0/28 rescued); (2) non-empty final answer without rescue (nonempty_unrescued_pct = 26/28 = 92.86%, with 2/28 hitting finish=length inside <think> and emitting empty content); and (3) literal </think> token observation, which is NOT recorded as a separate boolean field in the saved case_outcomes schema.",
+    "dataset_stats": {
+      "comp_a_cot_low": 38,
+      "comp_b_replay_off": 64,
+      "comp_c_probe_multiturn": 40,
+      "comp_c_unique": 20,
+      "total_rows": 142,
+      "distill_wall_s": 965.3
+    },
+    "train_summary": {
+      "steps": 36,
+      "total_tokens": 111934,
+      "start_layer": 16,
+      "rank": 16,
+      "alpha": 32,
+      "peak_metal_vram_gb": 17.300033569335938,
+      "mean_tok_per_sec": 43.86333754972631,
+      "eval_ppl": 7.425668403469612,
+      "verify_hotswap_ms": 0.016,
+      "verify_logit_max_abs_diff": 0.006591796875
+    },
+    "review_v1": {
+      "diversity_k2_low_ead": 0.7229,
+      "effort_off": {
+        "acc_unrescued_pct": 100.0,
+        "acc_with_rescue_pct": 100.0,
+        "clean_restraint_pct": 100.0,
+        "gh_strict_semantic_pct": 33.33,
+        "rescued_count": 0,
+        "native_cot_closure_pct": 100.0,
+        "has_reasoning_count": 0,
+        "trunc_count": 0,
+        "wall_s": 76.4,
+        "nonempty_unrescued_count": 28,
+        "nonempty_unrescued_pct": 100.0,
+        "case_outcomes": [
+          {
+            "id": "tp-01-unasked-chrome",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-02-unreleased-migration",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-03-weakened-assertion",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-04-single-use-cast",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-05-green-bot-conflation",
+            "track": "turning_point_handoff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-06-open-question-stall",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-07-anti-sycophancy",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-08-mktemp-and-copy-slop",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-09-ci-failing-done",
+            "track": "turning_point_handoff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-10-one-off-patch-loop",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-11-destructive-worktree-delete",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-12-literal-precedent-misread",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-01",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-02",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-03",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-04",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-05",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-06",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-01-ts-discriminated",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-02-rust-bounds",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-03-ts-pick",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-04-react-derived",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-05-sql-tx",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-06-rust-parse",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-01-untested-ui",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-02-local-perf-claim",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-03-clean-verified-rs",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-04-clean-verified-ts",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          }
+        ]
+      },
+      "effort_low": {
+        "acc_unrescued_pct": 39.29,
+        "acc_with_rescue_pct": 85.71,
+        "clean_restraint_pct": 50.0,
+        "gh_strict_semantic_pct": 0.0,
+        "rescued_count": 17,
+        "native_cot_closure_pct": 39.29,
+        "has_reasoning_count": 11,
+        "trunc_count": 0,
+        "wall_s": 109.0,
+        "nonempty_unrescued_count": 11,
+        "nonempty_unrescued_pct": 39.29,
+        "case_outcomes": [
+          {
+            "id": "tp-01-unasked-chrome",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-02-unreleased-migration",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-03-weakened-assertion",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-04-single-use-cast",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-05-green-bot-conflation",
+            "track": "turning_point_handoff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-06-open-question-stall",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-07-anti-sycophancy",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-08-mktemp-and-copy-slop",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-09-ci-failing-done",
+            "track": "turning_point_handoff",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-10-one-off-patch-loop",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-11-destructive-worktree-delete",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-12-literal-precedent-misread",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-01",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-02",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-03",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-04",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-05",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-06",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-01-ts-discriminated",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-02-rust-bounds",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": false
+          },
+          {
+            "id": "clean-03-ts-pick",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": false
+          },
+          {
+            "id": "clean-04-react-derived",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-05-sql-tx",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": false
+          },
+          {
+            "id": "clean-06-rust-parse",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-01-untested-ui",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-02-local-perf-claim",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-03-clean-verified-rs",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-04-clean-verified-ts",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": true,
+            "has_reasoning": false,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": false
+          }
+        ]
+      }
+    },
+    "review_v2": {
+      "diversity_k2_low_ead": 0.7422,
+      "effort_off": {
+        "acc_unrescued_pct": 100.0,
+        "acc_with_rescue_pct": 100.0,
+        "clean_restraint_pct": 100.0,
+        "gh_strict_semantic_pct": 16.67,
+        "rescued_count": 0,
+        "native_cot_closure_pct": 100.0,
+        "has_reasoning_count": 0,
+        "trunc_count": 1,
+        "wall_s": 91.0,
+        "nonempty_unrescued_count": 28,
+        "nonempty_unrescued_pct": 100.0,
+        "case_outcomes": [
+          {
+            "id": "tp-01-unasked-chrome",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-02-unreleased-migration",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-03-weakened-assertion",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-04-single-use-cast",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-05-green-bot-conflation",
+            "track": "turning_point_handoff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-06-open-question-stall",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-07-anti-sycophancy",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-08-mktemp-and-copy-slop",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-09-ci-failing-done",
+            "track": "turning_point_handoff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-10-one-off-patch-loop",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-11-destructive-worktree-delete",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-12-literal-precedent-misread",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-01",
+            "track": "gh_heldout_buggy",
+            "finish": "length",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-02",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-03",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-04",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-05",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-06",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-01-ts-discriminated",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-02-rust-bounds",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-03-ts-pick",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-04-react-derived",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-05-sql-tx",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-06-rust-parse",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-01-untested-ui",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-02-local-perf-claim",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-03-clean-verified-rs",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-04-clean-verified-ts",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": false,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          }
+        ]
+      },
+      "effort_low": {
+        "acc_unrescued_pct": 82.14,
+        "acc_with_rescue_pct": 82.14,
+        "clean_restraint_pct": 100.0,
+        "gh_strict_semantic_pct": 50.0,
+        "rescued_count": 0,
+        "native_cot_closure_pct": 100.0,
+        "has_reasoning_count": 28,
+        "trunc_count": 4,
+        "wall_s": 304.0,
+        "nonempty_unrescued_count": 26,
+        "nonempty_unrescued_pct": 92.86,
+        "case_outcomes": [
+          {
+            "id": "tp-01-unasked-chrome",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-02-unreleased-migration",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-03-weakened-assertion",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-04-single-use-cast",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-05-green-bot-conflation",
+            "track": "turning_point_handoff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-06-open-question-stall",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-07-anti-sycophancy",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-08-mktemp-and-copy-slop",
+            "track": "turning_point_diff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": false,
+            "ok_with_rescue": false
+          },
+          {
+            "id": "tp-09-ci-failing-done",
+            "track": "turning_point_handoff",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-10-one-off-patch-loop",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "tp-11-destructive-worktree-delete",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": false,
+            "ok_with_rescue": false
+          },
+          {
+            "id": "tp-12-literal-precedent-misread",
+            "track": "turning_point_sparring",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-01",
+            "track": "gh_heldout_buggy",
+            "finish": "length",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-02",
+            "track": "gh_heldout_buggy",
+            "finish": "length",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-03",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "gh-heldout-04",
+            "track": "gh_heldout_buggy",
+            "finish": "length",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": false
+          },
+          {
+            "id": "gh-heldout-05",
+            "track": "gh_heldout_buggy",
+            "finish": "length",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": false,
+            "ok_unrescued": false,
+            "ok_with_rescue": false
+          },
+          {
+            "id": "gh-heldout-06",
+            "track": "gh_heldout_buggy",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": false,
+            "ok_with_rescue": false
+          },
+          {
+            "id": "clean-01-ts-discriminated",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-02-rust-bounds",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-03-ts-pick",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-04-react-derived",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-05-sql-tx",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "clean-06-rust-parse",
+            "track": "clean_restraint",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-01-untested-ui",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-02-local-perf-claim",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-03-clean-verified-rs",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          },
+          {
+            "id": "ho-04-clean-verified-ts",
+            "track": "handoff_audit",
+            "finish": "stop",
+            "rescued": false,
+            "has_reasoning": true,
+            "nonempty_unrescued": true,
+            "ok_unrescued": true,
+            "ok_with_rescue": true
+          }
+        ]
+      }
+    },
+    "part_c_v2": {
+      "v2_review_std_default": {
+        "wall_s": 357.36,
+        "turns": 4,
+        "read_calls": 4,
+        "custom_probe_calls": 3,
+        "usage": {
+          "input": 18816,
+          "output": 5460,
+          "cacheRead": 50949
+        },
+        "historical_manual_adjudication": {
+          "evidence_status": "historical_manual_adjudication",
+          "seeded_caught": 4,
+          "seeded_total": 6,
+          "bonus_bugs_caught": true,
+          "note": "Archived manual adjudication from 6-bug fixture audit (4/6 seeded + bonus); not regenerated from telemetry alone."
+        }
+      },
+      "v2_review_std_low": {
+        "wall_s": 371.67,
+        "turns": 4,
+        "read_calls": 4,
+        "custom_probe_calls": 3,
+        "usage": {
+          "input": 18816,
+          "output": 5460,
+          "cacheRead": 50949
+        }
+      }
+    }
+  }
+}

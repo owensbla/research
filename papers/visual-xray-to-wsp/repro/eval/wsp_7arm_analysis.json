@@ -1,0 +1,236 @@
+{
+  "low_effort_code_02_audit": {
+    "helium_safe_7": {
+      "passed": false,
+      "gen_tokens": 267,
+      "think_tokens": 158,
+      "content_tail": " has finished with `i = 4`. Thus the calls produce `10+0+4`, `10+1+4`, `10+2+4`, and `10+3+4`, summing to 62.\n\nFINAL: 62"
+    },
+    "helium_b5b6_4": {
+      "passed": true,
+      "gen_tokens": 272,
+      "think_tokens": 177,
+      "content_tail": "p variable, which is 3 after the loop finishes. Thus the calls evaluate to 13, 14, 15, and 16, summing to 58.\n\nFINAL: 58"
+    },
+    "danger_only_4": {
+      "passed": true,
+      "gen_tokens": 271,
+      "think_tokens": 177,
+      "content_tail": " loop variable, which is 3 after the loop finishes. Thus the calls produce 13, 14, 15, and 16, summing to 58.\n\nFINAL: 58"
+    },
+    "stock": {
+      "passed": false,
+      "gen_tokens": 248,
+      "think_tokens": 161,
+      "content_tail": "nd closure variable, equal to 4 after the loop ends. Thus the calls return 14, 15, 16, and 17, summing to 62.\n\nFINAL: 62"
+    },
+    "thinkingless_11": {
+      "passed": false,
+      "gen_tokens": 273,
+      "think_tokens": 162,
+      "content_tail": "ter the loop completes. Thus the calls evaluate to $10+0+4$, $10+1+4$, $10+2+4$, and $10+3+4$, summing to 62.\n\nFINAL: 62"
+    },
+    "orth_ctrl_11": {
+      "passed": false,
+      "gen_tokens": 267,
+      "think_tokens": 158,
+      "content_tail": " has finished with `i = 4`. Thus the calls produce `10+0+4`, `10+1+4`, `10+2+4`, and `10+3+4`, summing to 62.\n\nFINAL: 62"
+    },
+    "helium_no_early_8": {
+      "passed": false,
+      "gen_tokens": 267,
+      "think_tokens": 158,
+      "content_tail": " has finished with `i = 4`. Thus the calls produce `10+0+4`, `10+1+4`, `10+2+4`, and `10+3+4`, summing to 62.\n\nFINAL: 62"
+    }
+  },
+  "category_breakdown_high": {
+    "reasoning_logic": {
+      "stock": {
+        "mean_tokens": 571.0,
+        "delta_pct": 0.0
+      },
+      "orth_ctrl_11": {
+        "mean_tokens": 571.7,
+        "delta_pct": 0.1
+      },
+      "thinkingless_11": {
+        "mean_tokens": 492.3,
+        "delta_pct": -13.8
+      },
+      "helium_no_early_8": {
+        "mean_tokens": 540.3,
+        "delta_pct": -5.4
+      },
+      "helium_safe_7": {
+        "mean_tokens": 540.3,
+        "delta_pct": -5.4
+      },
+      "helium_b5b6_4": {
+        "mean_tokens": 497.3,
+        "delta_pct": -12.9
+      },
+      "danger_only_4": {
+        "mean_tokens": 539.3,
+        "delta_pct": -5.5
+      }
+    },
+    "code_bug_diagnosis": {
+      "stock": {
+        "mean_tokens": 809.7,
+        "delta_pct": 0.0
+      },
+      "orth_ctrl_11": {
+        "mean_tokens": 946.0,
+        "delta_pct": 16.8
+      },
+      "thinkingless_11": {
+        "mean_tokens": 686.0,
+        "delta_pct": -15.3
+      },
+      "helium_no_early_8": {
+        "mean_tokens": 705.3,
+        "delta_pct": -12.9
+      },
+      "helium_safe_7": {
+        "mean_tokens": 705.7,
+        "delta_pct": -12.8
+      },
+      "helium_b5b6_4": {
+        "mean_tokens": 676.3,
+        "delta_pct": -16.5
+      },
+      "danger_only_4": {
+        "mean_tokens": 822.3,
+        "delta_pct": 1.6
+      }
+    },
+    "math_algorithmic": {
+      "stock": {
+        "mean_tokens": 726.3,
+        "delta_pct": 0.0
+      },
+      "orth_ctrl_11": {
+        "mean_tokens": 711.0,
+        "delta_pct": -2.1
+      },
+      "thinkingless_11": {
+        "mean_tokens": 459.0,
+        "delta_pct": -36.8
+      },
+      "helium_no_early_8": {
+        "mean_tokens": 473.7,
+        "delta_pct": -34.8
+      },
+      "helium_safe_7": {
+        "mean_tokens": 473.7,
+        "delta_pct": -34.8
+      },
+      "helium_b5b6_4": {
+        "mean_tokens": 508.0,
+        "delta_pct": -30.1
+      },
+      "danger_only_4": {
+        "mean_tokens": 613.0,
+        "delta_pct": -15.6
+      }
+    },
+    "concise_canary": {
+      "stock": {
+        "mean_tokens": 331.0,
+        "delta_pct": 0.0
+      },
+      "orth_ctrl_11": {
+        "mean_tokens": 427.0,
+        "delta_pct": 29.0
+      },
+      "thinkingless_11": {
+        "mean_tokens": 331.3,
+        "delta_pct": 0.1
+      },
+      "helium_no_early_8": {
+        "mean_tokens": 379.7,
+        "delta_pct": 14.7
+      },
+      "helium_safe_7": {
+        "mean_tokens": 377.7,
+        "delta_pct": 14.1
+      },
+      "helium_b5b6_4": {
+        "mean_tokens": 373.0,
+        "delta_pct": 12.7
+      },
+      "danger_only_4": {
+        "mean_tokens": 368.3,
+        "delta_pct": 11.3
+      }
+    }
+  },
+  "paired_stats_high": {
+    "orth_ctrl_11": {
+      "shorter_vs_stock": 4,
+      "longer_vs_stock": 8,
+      "sign_p_vs_stock": 0.3877,
+      "median_delta_vs_stock": 51.5,
+      "shorter_vs_orth": 0,
+      "longer_vs_orth": 0,
+      "sign_p_vs_orth": 1.0,
+      "median_delta_vs_orth": 0.0,
+      "non_canary_9_delta_pct": 5.77
+    },
+    "thinkingless_11": {
+      "shorter_vs_stock": 11,
+      "longer_vs_stock": 1,
+      "sign_p_vs_stock": 0.0063,
+      "median_delta_vs_stock": -57.0,
+      "shorter_vs_orth": 11,
+      "longer_vs_orth": 1,
+      "sign_p_vs_orth": 0.0063,
+      "median_delta_vs_orth": -181.5,
+      "non_canary_9_delta_pct": -22.29
+    },
+    "helium_no_early_8": {
+      "shorter_vs_stock": 9,
+      "longer_vs_stock": 3,
+      "sign_p_vs_stock": 0.146,
+      "median_delta_vs_stock": -62.0,
+      "shorter_vs_orth": 10,
+      "longer_vs_orth": 2,
+      "sign_p_vs_orth": 0.0386,
+      "median_delta_vs_orth": -141.5,
+      "non_canary_9_delta_pct": -18.4
+    },
+    "helium_safe_7": {
+      "shorter_vs_stock": 9,
+      "longer_vs_stock": 3,
+      "sign_p_vs_stock": 0.146,
+      "median_delta_vs_stock": -62.0,
+      "shorter_vs_orth": 10,
+      "longer_vs_orth": 2,
+      "sign_p_vs_orth": 0.0386,
+      "median_delta_vs_orth": -141.5,
+      "non_canary_9_delta_pct": -18.38
+    },
+    "helium_b5b6_4": {
+      "shorter_vs_stock": 10,
+      "longer_vs_stock": 2,
+      "sign_p_vs_stock": 0.0386,
+      "median_delta_vs_stock": -75.5,
+      "shorter_vs_orth": 11,
+      "longer_vs_orth": 1,
+      "sign_p_vs_orth": 0.0063,
+      "median_delta_vs_orth": -148.0,
+      "non_canary_9_delta_pct": -20.19
+    },
+    "danger_only_4": {
+      "shorter_vs_stock": 7,
+      "longer_vs_stock": 5,
+      "sign_p_vs_stock": 0.7744,
+      "median_delta_vs_stock": -20.0,
+      "shorter_vs_orth": 9,
+      "longer_vs_orth": 3,
+      "sign_p_vs_orth": 0.146,
+      "median_delta_vs_orth": -63.0,
+      "non_canary_9_delta_pct": -6.28
+    }
+  }
+}

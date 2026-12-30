@@ -1,0 +1,6 @@
+/.unpublished/
+/.figure-build/
+**/.hull/
+**/__pycache__/
+*.pyc
+.DS_Store

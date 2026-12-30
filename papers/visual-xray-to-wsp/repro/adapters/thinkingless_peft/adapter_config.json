@@ -1,0 +1,17 @@
+{
+  "peft_type": "LORA",
+  "auto_mapping": null,
+  "base_model_name_or_path": "meta-models/Muse-Glimmer-1.5-30B",
+  "bias": "none",
+  "fan_in_fan_out": false,
+  "inference_mode": true,
+  "lora_alpha": 1,
+  "lora_dropout": 0.0,
+  "modules_to_save": null,
+  "r": 1,
+  "target_modules": [
+    "gate_proj",
+    "o_proj"
+  ],
+  "task_type": "CAUSAL_LM"
+}

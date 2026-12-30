@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "evidence_tier": "historical_manuscript_record",
+  "provenance": {
+    "description": "Structured historical single-host Apple Silicon kernel cliff, verify-cost ratio, and pre-tuning baseline measurements cited in dual-silicon-metal-llm (note.md).",
+    "commits": {
+      "streaming_m4_kernel": "6c8a569",
+      "apple9_runtime_dispatch_recovery": "e0b32fb",
+      "dual_silicon_verify_policy": "5cbf26b",
+      "pre_tuning_qwen4_baseline": "930808c"
+    },
+    "hardware_spill_counters_archived": false,
+    "note": "Raw GPU hardware performance-counter spill traces and per-prompt pre-tuning logs were not archived in this repository. These numbers are preserved as structured historical manuscript records so downstream figure scripts do not parse Markdown prose."
+  },
+  "m1max_streaming_ms": 973.05,
+  "m1max_original_ms": 155.29,
+  "m1max_ratio": 6.266,
+  "m1max_recovered_ms": 154.18,
+  "m1max_recovery_ratio": 6.311,
+  "m4max_streaming_ms": 57.21,
+  "m4max_original_ms": 72.33,
+  "m1max_verify_m4_vs_m1_speedup": 2.41,
+  "m4max_verify_m4_vs_m1_speedup": 1.50,
+  "m4max_pre_tuning_baseline_tps": 100.5,
+  "metric_definitions": {
+    "m1max_streaming_ms": "Full-model Glimmer 30B M=4 Fractional-Q4 matmul latency (ms) on Apple M1 Max (Apple7) with zero-barrier streaming kernel linear_fq4_m4_s32_4r (commit 6c8a569).",
+    "m1max_original_ms": "Full-model Glimmer 30B M=4 Fractional-Q4 matmul latency (ms) on Apple M1 Max (Apple7) with 2 KB threadgroup kernel linear_fq4_m4_tg64 prior to streaming regression.",
+    "m1max_ratio": "M1 Max streaming-to-original latency ratio: 973.05 / 155.29 = 6.266x (displayed as 6.27x in note.md).",
+    "m1max_recovered_ms": "M1 Max M=4 matmul latency (ms) after runtime MTLGPUFamilyApple9 dispatch restored linear_fq4_m4_tg64 with 0x6400 dequant (commit e0b32fb).",
+    "m1max_recovery_ratio": "M1 Max recovery ratio: 973.05 / 154.18 = 6.311x (displayed as 6.31x in note.md).",
+    "m4max_streaming_ms": "Full-model Glimmer 30B M=4 Fractional-Q4 matmul latency (ms) on Apple M4 Max (Apple9) with linear_fq4_m4_s32_4r (commit 6c8a569; -20.9% latency / +26.4% throughput vs 72.33 ms).",
+    "m4max_original_ms": "Full-model Glimmer 30B M=4 Fractional-Q4 matmul latency (ms) on Apple M4 Max (Apple9) with linear_fq4_m4_tg64 prior to commit 6c8a569.",
+    "m1max_verify_m4_vs_m1_speedup": "Measured full-layer Glimmer 30B verify latency ratio M=4 / M=1 on Apple M1 Max (Apple7/8: 154 ms / 64 ms = 2.41x; lower is better; note.md Table 2.3).",
+    "m4max_verify_m4_vs_m1_speedup": "Measured full-layer Glimmer 30B verify latency ratio M=4 / M=1 on Apple M4 Max (Apple9+: 1.50x; lower is better; note.md Table 2.3).",
+    "m4max_pre_tuning_baseline_tps": "Archived historical Qwen4-35B-A3B M4 Max DFlash-2 aggregate decode throughput (tok/s) prior to both BF16-AMX/small-M kernel tuning and the 0.55 MoE confidence-floor split (no per-prompt JSON capture archived)."
+  }
+}

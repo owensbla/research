@@ -1,0 +1,5 @@
+{
+  "source": "symbolic-vs-continuous-agent-memory figure specification, rounded historical L2 errors at 8x compaction",
+  "unweighted_l2": 0.103,
+  "matched_l2": 1.55e-6
+}

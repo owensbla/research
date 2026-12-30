@@ -1,0 +1,3278 @@
+{
+  "benchmark": "m1max_20prompt_dflash_decode",
+  "timestamp_utc": "2026-12-30T17:39:19.714988+00:00",
+  "host": "http://127.0.0.1:8080",
+  "hardware": "Apple M1 Max (32-core GPU, Apple7 fixed register file, 64 GB unified RAM, 400 GB/s)",
+  "total_wall_s": 309.67,
+  "health_before": {
+    "active_session": "default",
+    "aliases": [
+      "b4-fast",
+      "b4-pro",
+      "b4-fim",
+      "b4-ghost"
+    ],
+    "cartridges_loaded": 0,
+    "checkpoints": 0,
+    "context_switches": 0,
+    "deep_configured": true,
+    "deep_loaded": false,
+    "deep_model": "muse-glimmer-1.5-30b-int4",
+    "engine": "b4d",
+    "fast_model": "qwen4-35b-a3b",
+    "glimmer_prefix_mb": 0,
+    "glimmer_prefix_slots": 0,
+    "live_sessions": 1,
+    "max_seq": 131072,
+    "models": [
+      {
+        "family": "qwen4",
+        "has_dflash": true,
+        "id": "qwen4-35b-a3b",
+        "lazy": false,
+        "loaded": true,
+        "max_seq": 131072,
+        "tier": "fast"
+      },
+      {
+        "family": "glimmer",
+        "has_dflash": true,
+        "id": "muse-glimmer-1.5-30b-int4",
+        "lazy": true,
+        "loaded": false,
+        "max_seq": 131072,
+        "tier": "pro"
+      }
+    ],
+    "preemptions": 0,
+    "prefix_slots": 1,
+    "queued_background": 0,
+    "queued_interactive": 0,
+    "status": "ok"
+  },
+  "health_after": {
+    "active_session": "default",
+    "aliases": [
+      "b4-fast",
+      "b4-pro",
+      "b4-fim",
+      "b4-ghost"
+    ],
+    "cartridges_loaded": 0,
+    "checkpoints": 0,
+    "context_switches": 0,
+    "deep_configured": true,
+    "deep_loaded": true,
+    "deep_model": "muse-glimmer-1.5-30b-int4",
+    "engine": "b4d",
+    "fast_model": "qwen4-35b-a3b",
+    "glimmer_prefix_mb": 135,
+    "glimmer_prefix_slots": 8,
+    "live_sessions": 1,
+    "max_seq": 131072,
+    "models": [
+      {
+        "family": "qwen4",
+        "has_dflash": true,
+        "id": "qwen4-35b-a3b",
+        "lazy": false,
+        "loaded": true,
+        "max_seq": 131072,
+        "tier": "fast"
+      },
+      {
+        "family": "glimmer",
+        "has_dflash": true,
+        "id": "muse-glimmer-1.5-30b-int4",
+        "lazy": true,
+        "loaded": true,
+        "max_seq": 131072,
+        "tier": "pro"
+      }
+    ],
+    "preemptions": 0,
+    "prefix_slots": 3,
+    "queued_background": 0,
+    "queued_interactive": 0,
+    "status": "ok"
+  },
+  "session_drop_resp": {
+    "dropped": false,
+    "live_sessions": 1,
+    "session_id": "bench-m1max-paper02",
+    "status": "ok"
+  },
+  "summaries": {
+    "b4_fast_greedy_20": {
+      "n_prompts": 20,
+      "total_gen_tokens": 5025,
+      "decode_tok_s_mean": 69.31,
+      "decode_tok_s_median": 70.5,
+      "decode_tok_s_min": 52.3,
+      "decode_tok_s_max": 100.7,
+      "prefill_tok_s_mean": 181.38,
+      "ttft_ms_median": 432.86,
+      "ttft_ms_mean": 486.35,
+      "b4t_matched_prompts": 20,
+      "dflash_accepted_tokens_total": 3220,
+      "dflash_decode_tokens_total": 5005,
+      "dflash_rounds_total": 1803,
+      "dflash_accepted_fraction_pct": 64.34,
+      "dflash_avg_tok_per_step": 2.776,
+      "by_domain": {
+        "rust_systems": {
+          "n": 5,
+          "decode_tok_s_mean": 68.8,
+          "decode_tok_s_median": 71.6,
+          "ttft_ms_median": 445.64,
+          "dflash_accepted_fraction_pct": 66.2,
+          "dflash_avg_tok_per_step": 2.924
+        },
+        "typescript_debug": {
+          "n": 5,
+          "decode_tok_s_mean": 70.7,
+          "decode_tok_s_median": 69.5,
+          "ttft_ms_median": 377.57,
+          "dflash_accepted_fraction_pct": 66.82,
+          "dflash_avg_tok_per_step": 2.979
+        },
+        "math_reasoning": {
+          "n": 5,
+          "decode_tok_s_mean": 84.24,
+          "decode_tok_s_median": 82.9,
+          "ttft_ms_median": 641.13,
+          "dflash_accepted_fraction_pct": 72.71,
+          "dflash_avg_tok_per_step": 3.612
+        },
+        "concise_prose": {
+          "n": 5,
+          "decode_tok_s_mean": 53.52,
+          "decode_tok_s_median": 52.9,
+          "ttft_ms_median": 366.71,
+          "dflash_accepted_fraction_pct": 50.59,
+          "dflash_avg_tok_per_step": 2.014
+        }
+      },
+      "dflash_accepted_metric_note": "accepted_tokens / total_emitted_decode_tokens (not accepted/drafted)",
+      "dflash_avg_tok_per_step_pooled": 2.776,
+      "dflash_avg_tok_per_step_unweighted": 2.937
+    },
+    "b4_fast_stochastic_5": {
+      "n_prompts": 5,
+      "total_gen_tokens": 1263,
+      "decode_tok_s_mean": 63.32,
+      "decode_tok_s_median": 66.3,
+      "decode_tok_s_min": 46.8,
+      "decode_tok_s_max": 78.6,
+      "prefill_tok_s_mean": 211.92,
+      "ttft_ms_median": 353.65,
+      "ttft_ms_mean": 420.14,
+      "b4t_matched_prompts": 5,
+      "dflash_accepted_tokens_total": 802,
+      "dflash_decode_tokens_total": 1258,
+      "dflash_rounds_total": 459,
+      "dflash_accepted_fraction_pct": 63.75,
+      "dflash_avg_tok_per_step": 2.741,
+      "by_domain": {
+        "rust_systems": {
+          "n": 2,
+          "decode_tok_s_mean": 67.0,
+          "decode_tok_s_median": 67.0,
+          "ttft_ms_median": 414.31,
+          "dflash_accepted_fraction_pct": 66.08,
+          "dflash_avg_tok_per_step": 2.931
+        },
+        "typescript_debug": {
+          "n": 1,
+          "decode_tok_s_mean": 66.3,
+          "decode_tok_s_median": 66.3,
+          "ttft_ms_median": 326.62,
+          "dflash_accepted_fraction_pct": 67.45,
+          "dflash_avg_tok_per_step": 3.072
+        },
+        "math_reasoning": {
+          "n": 1,
+          "decode_tok_s_mean": 69.5,
+          "decode_tok_s_median": 69.5,
+          "ttft_ms_median": 591.83,
+          "dflash_accepted_fraction_pct": 69.8,
+          "dflash_avg_tok_per_step": 3.269
+        },
+        "concise_prose": {
+          "n": 1,
+          "decode_tok_s_mean": 46.8,
+          "decode_tok_s_median": 46.8,
+          "ttft_ms_median": 353.65,
+          "dflash_accepted_fraction_pct": 48.32,
+          "dflash_avg_tok_per_step": 1.919
+        }
+      },
+      "dflash_accepted_metric_note": "accepted_tokens / total_emitted_decode_tokens (not accepted/drafted)",
+      "dflash_avg_tok_per_step_pooled": 2.741,
+      "dflash_avg_tok_per_step_unweighted": 2.904
+    },
+    "b4_pro_greedy_10": {
+      "n_prompts": 10,
+      "total_gen_tokens": 2560,
+      "decode_tok_s_mean": 18.84,
+      "decode_tok_s_median": 18.4,
+      "decode_tok_s_min": 17.7,
+      "decode_tok_s_max": 21.5,
+      "prefill_tok_s_mean": 76.35,
+      "ttft_ms_median": 1020.73,
+      "ttft_ms_mean": 989.86,
+      "dflash_accepted_total": 1270,
+      "dflash_drafted_total": 3219,
+      "dflash_rounds_total": 1280,
+      "dflash_accept_rate_pct": 39.45,
+      "dflash_avg_tok_per_round": 1.992,
+      "dflash_eff_gen_per_round": 2.0,
+      "by_domain": {
+        "rust_systems": {
+          "n": 3,
+          "decode_tok_s_mean": 19.1,
+          "decode_tok_s_median": 19.3,
+          "ttft_ms_median": 1026.52,
+          "dflash_accept_rate_pct": 39.08,
+          "dflash_avg_tok_per_round": 2.383
+        },
+        "typescript_debug": {
+          "n": 3,
+          "decode_tok_s_mean": 17.97,
+          "decode_tok_s_median": 18,
+          "ttft_ms_median": 898.49,
+          "dflash_accept_rate_pct": 36.39,
+          "dflash_avg_tok_per_round": 1.624
+        },
+        "math_reasoning": {
+          "n": 2,
+          "decode_tok_s_mean": 20.75,
+          "decode_tok_s_median": 20.75,
+          "ttft_ms_median": 1182.87,
+          "dflash_accept_rate_pct": 45.2,
+          "dflash_avg_tok_per_round": 2.898
+        },
+        "concise_prose": {
+          "n": 2,
+          "decode_tok_s_mean": 17.85,
+          "decode_tok_s_median": 17.85,
+          "ttft_ms_median": 820.31,
+          "dflash_accept_rate_pct": 36.94,
+          "dflash_avg_tok_per_round": 1.635
+        }
+      },
+      "dflash_accepted_metric_note": "accepted_tokens / total_drafted_tokens"
+    }
+  },
+  "b4_pro_warmup": {
+    "trace_id": "chatcmpl-gl-1798652214409-1",
+    "requested_model": "b4-pro",
+    "resolved_model": "muse-glimmer-1.5-30b-int4",
+    "temperature": 0.0,
+    "reasoning_effort": "off",
+    "max_tokens": 16,
+    "wall_s": 57.182,
+    "ttft_ms": 56618.17,
+    "sse_chunks": 1,
+    "finish_reason": "stop",
+    "usage": {
+      "cached_tokens": 0,
+      "completion_tokens": 1,
+      "prompt_tokens": 152,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 153
+    },
+    "decode_profile": {
+      "cached_prefix": 0,
+      "decode_tok_s": 1.8,
+      "dflash_accepted": 0,
+      "dflash_drafted": 12,
+      "dflash_rounds": 1,
+      "family": "glimmer",
+      "gen_tokens": 1,
+      "model": "muse-glimmer-1.5-30b-int4",
+      "prefill_tok_s": 11.8,
+      "prompt_tokens": 152,
+      "routed_tier": "pro",
+      "session_id": "default",
+      "think_tokens": 0
+    },
+    "content": "READY",
+    "reasoning_content": ""
+  },
+  "arms": {
+    "b4_fast_greedy_20": [
+      {
+        "trace_id": "chatcmpl-qt-1798652051014-2",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.4088,
+        "ttft_ms": 884.88,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 70,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 326
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 72.6,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.445,
+              "spillover": 0.925,
+              "text": "be a power of two\");"
+            },
+            {
+              "re": 5.443,
+              "spillover": 0.919,
+              "text": "ring buffer.     pub"
+            },
+            {
+              "re": 5.44,
+              "spillover": 0.918,
+              "text": "(owned by producer)"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 0,
+          "prefill_tok_s": 81.9,
+          "prompt_tokens": 70,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.445,
+          "router_entropy_mean": 5.4,
+          "router_topk_mass_mean": 0.102,
+          "router_topk_mass_min": 0.075,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "```rust\nuse core::sync::atomic::{AtomicUsize, Ordering};\n\n/// Lock-free, bounded single-producer single-consumer ring buffer.\n///\n/// Capacity is always rounded up to the next power of two so that\n/// index wrapping can use a cheap bitwise mask instead of modulo.\npub struct RingBuffer<T, const N: usize> {\n    storage: [core::mem::MaybeUninit<T>; N],\n    head: AtomicUsize, // next write position (owned by producer)\n    tail: AtomicUsize, // next read position  (owned by consumer)\n}\n\n// Compile-time assertion: N must be a power of two.\nconst fn is_power_of_two(n: usize) -> bool {\n    n != 0 && n & (n - 1) == 0\n}\n\nimpl<T, const N: usize> RingBuffer<T, N> {\n    const _: () = assert!(is_power_of_two(N), \"capacity must be a power of two\");\n\n    /// Creates an empty ring buffer.\n    pub const fn new() -> Self {\n        Self {\n            // SAFETY: MaybeUninit<T> is valid without initialization.\n           ",
+        "reasoning_content": "",
+        "prompt_id": "rust_01",
+        "domain": "rust_systems",
+        "prompt": "Write a lock-free bounded SPSC ring buffer in Rust using core::sync::atomic::AtomicUsize with Acquire/Release ordering, power-of-two capacity, and safe push/pop methods. Keep the code self-contained and concise.",
+        "b4t_dflash": {
+          "run_id": "1798652054538-a015b3f1",
+          "telemetry_file": "telemetry/1798652054538-a015b3f1.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 185,
+          "dflash_rounds": 71,
+          "avg_tokens_per_step": 3.592,
+          "accepted_fraction": 0.7255,
+          "mean_entropy_h": 0.2537,
+          "mean_top1_prob": 0.9087
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652054948-3",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.4513,
+        "ttft_ms": 445.64,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 70,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 326
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 63,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.446,
+              "spillover": 0.917,
+              "text": "optional, for backward)"
+            },
+            {
+              "re": 5.446,
+              "spillover": 0.918,
+              "text": "1, 1)"
+            },
+            {
+              "re": 5.444,
+              "spillover": 0.917,
+              "text": "\u2011power\u2011of\u2011two"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 13,
+          "pld_rounds": 3,
+          "prefill_tok_s": 190.4,
+          "prompt_tokens": 70,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.446,
+          "router_entropy_mean": 5.406,
+          "router_topk_mass_mean": 0.101,
+          "router_topk_mass_min": 0.08,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "```metal\n#include <metal_stdlib>\nusing namespace metal;\n\n// \u2500\u2500\u2500 Buffer Layout \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n//\n//  Binding 0 (buffer, device):  input  \u2013 bfloat*  \u2013 [num_rows, row_len]\n//  Binding 1 (buffer, device):  output \u2013 bfloat*  \u2013 [num_rows, row_len]\n//  Binding 2 (buffer, device):  weight \u2013 bfloat*  \u2013 [row_len]\n//  Binding 3 (buffer, device):  rstd   \u2013 float*   \u2013 [num_rows]  (optional, for backward)\n//\n//  Dispatch:  one threadgroup per row.\n//  Threadgroup size: 1024 (or next\u2011power\u2011of\u2011two \u2265 ceil(row_len / elems_per_thread)).\n//  Grid:  (num_rows, 1, 1)\n\nconstant uint kMaxRowLen = 16384;   // hard cap for threadgroup memory sizing\n\nkernel void fused_rmsnorm_bf16(\n    device const bfloat*  input       [[buffer(0)]],\n    device",
+        "reasoning_content": "",
+        "prompt_id": "rust_02",
+        "domain": "rust_systems",
+        "prompt": "Write a Metal Shading Language (MSL) compute kernel for fused RMSNorm over a row of BF16 elements using simd_sum and threadgroup memory reduction, outputting BF16. Include the kernel signature and buffer layout.",
+        "b4t_dflash": {
+          "run_id": "1798652059011-78aef775",
+          "telemetry_file": "telemetry/1798652059011-78aef775.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 160,
+          "dflash_rounds": 96,
+          "avg_tokens_per_step": 2.656,
+          "accepted_fraction": 0.6275,
+          "mean_entropy_h": 0.5178,
+          "mean_top1_prob": 0.8352
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652059571-4",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.1126,
+        "ttft_ms": 541.09,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 83,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 339
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 71.6,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.435,
+              "spillover": 0.916,
+              "text": "exponent:Mantissa)"
+            },
+            {
+              "re": 5.433,
+              "spillover": 0.913,
+              "text": "to the top 16"
+            },
+            {
+              "re": 5.432,
+              "spillover": 0.914,
+              "text": "is **identical** to"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 4,
+          "pld_rounds": 4,
+          "prefill_tok_s": 160.1,
+          "prompt_tokens": 83,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.435,
+          "router_entropy_mean": 5.404,
+          "router_topk_mass_mean": 0.099,
+          "router_topk_mass_min": 0.083,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "# BF16 Max Absolute Value with AArch64 NEON\n\n## Why `0x7fff` Masking Preserves Magnitude Ordering\n\nA BF16 value is a 16-bit word laid out as:\n\n```\nBit:  15    14:7  6:0\n      [S]   [E7:E0] [M6:M0]\n```\n\nThis is **identical** to the top 16 bits of IEEE 754 binary32. Because the exponent occupies the most-significant bits (after the sign) and the mantissa occupies the least-significant bits, the unsigned integer value of the magnitude bits (bits 14:0) is **monotonically non-decreasing** with the true magnitude:\n\n| BF16 bits (exponent:Mantissa) | Value |\n|-------------------------------|-------|\n| `0000000_0000000` | \u00b10 |\n| `0000000_1111111` | smallest subnormal |\n| `0000001_0000000` |",
+        "reasoning_content": "",
+        "prompt_id": "rust_03",
+        "domain": "rust_systems",
+        "prompt": "Write a Rust function using std::arch::aarch64 NEON intrinsics to compute the maximum absolute value of a 32-element &[u16] BF16 slice without NaN/Inf corruption, and explain why masking 0x7fff preserves BF16 magnitude ordering.",
+        "b4t_dflash": {
+          "run_id": "1798652063146-04f2c6db",
+          "telemetry_file": "telemetry/1798652063146-04f2c6db.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 172,
+          "dflash_rounds": 84,
+          "avg_tokens_per_step": 3.036,
+          "accepted_fraction": 0.6745,
+          "mean_entropy_h": 0.4577,
+          "mean_top1_prob": 0.8511
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652063519-5",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.5032,
+        "ttft_ms": 351.82,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 316
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 61.7,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.444,
+              "spillover": 0.913,
+              "text": "HEXDIGIT ///"
+            },
+            {
+              "re": 5.441,
+              "spillover": 0.915,
+              "text": "\\n` is legal)."
+            },
+            {
+              "re": 5.438,
+              "spillover": 0.913,
+              "text": "(trailing garbage)."
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 1,
+          "prefill_tok_s": 181.1,
+          "prompt_tokens": 60,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.444,
+          "router_entropy_mean": 5.404,
+          "router_topk_mass_mean": 0.101,
+          "router_topk_mass_min": 0.085,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "```rust\nuse std::io::{self, Read};\n\n/// A decoder that wraps a reader of HTTP/1.1 chunked transfer encoding\n/// and presents the reassembled body as a plain byte stream.\n///\n/// Implements [`std::io::Read`].\n///\n/// # Wire format (RFC 7230 \u00a74.1)\n///\n/// ```text\n/// chunk        = chunk-size [ chunk-ext ] CRLF\n///                chunk-data CRLF\n/// chunk-size   = 1*HEXDIGIT\n/// last-chunk   = 1*(\"0\") [ chunk-ext ] CRLF\n/// ```\n///\n/// The decoder:\n///\n/// * Accepts chunk-size extensions (ignored).\n/// * Rejects bare `\\n` line endings (only `\\r\\n` is legal).\n/// * Rejects non-hex characters in the chunk-size line.\n/// * Rejects a premature end-of-stream (missing terminal zero-length chunk).\n/// * Rejects data after the terminal chunk (trailing garbage).\npub struct ChunkedDecoder<R> {\n    inner: R,\n    /// Bytes remaining in the current data chunk (0 when we are in",
+        "reasoning_content": "",
+        "prompt_id": "rust_04",
+        "domain": "rust_systems",
+        "prompt": "Write a Rust bounded HTTP/1.1 Transfer-Encoding: chunked decoder implementing std::io::Read that rejects malformed chunk sizes, bare LF terminators, and premature EOF cleanly.",
+        "b4t_dflash": {
+          "run_id": "1798652067670-e6968b7f",
+          "telemetry_file": "telemetry/1798652067670-e6968b7f.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 154,
+          "dflash_rounds": 102,
+          "avg_tokens_per_step": 2.5,
+          "accepted_fraction": 0.6039,
+          "mean_entropy_h": 0.4644,
+          "mean_top1_prob": 0.8499
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652068016-6",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 3.7386,
+        "ttft_ms": 326.15,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 53,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 309
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 75.1,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.443,
+              "spillover": 0.922,
+              "text": "from_le_bytes(header_len_bytes"
+            },
+            {
+              "re": 5.443,
+              "spillover": 0.919,
+              "text": "error::Error>> {"
+            },
+            {
+              "re": 5.442,
+              "spillover": 0.919,
+              "text": "4 = u64::"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 1,
+          "pld_rounds": 1,
+          "prefill_tok_s": 172.9,
+          "prompt_tokens": 53,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.443,
+          "router_entropy_mean": 5.405,
+          "router_topk_mass_mean": 0.1,
+          "router_topk_mass_min": 0.078,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "```rust\nuse std::fs::File;\nuse std::io::{Read, Seek, SeekFrom};\nuse std::slice;\n\n/// Parses a safetensors file header and returns the header length, data offsets,\n/// and a reference to the header bytes.\n///\n/// This function performs integer overflow checks on header_len + data_offsets\n/// against the file length before slicing the mmap buffer.\npub fn parse_safetensors_header(file_path: &str) -> Result<(usize, Vec<(usize, usize)>, Vec<u8>), Box<dyn std::error::Error>> {\n    let file = File::open(file_path)?;\n    let metadata = file.metadata()?;\n    let file_len = metadata.len() as usize;\n\n    // Read the first 8 bytes which contain the header length as u64 LE\n    let mut header_len_bytes = [0u8; 8];\n    let mut file_reader = &file;\n    file_reader.read_exact(&mut header_len_bytes)?;\n\n    // Convert the 8 bytes to u64 (little endian)\n    let header_len_u64 = u64::from_le_bytes(header_len_bytes);\n    \n   ",
+        "reasoning_content": "",
+        "prompt_id": "rust_05",
+        "domain": "rust_systems",
+        "prompt": "Write a Rust zero-dependency safetensors header parser that checks integer overflow on header_len + data_offsets against file length before slicing an mmap buffer.",
+        "b4t_dflash": {
+          "run_id": "1798652071427-ca395745",
+          "telemetry_file": "telemetry/1798652071427-ca395745.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 173,
+          "dflash_rounds": 83,
+          "avg_tokens_per_step": 3.072,
+          "accepted_fraction": 0.6784,
+          "mean_entropy_h": 0.294,
+          "mean_top1_prob": 0.8896
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652071801-7",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.0522,
+        "ttft_ms": 356.96,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 65,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 321
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 69.3,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.445,
+              "spillover": 0.922,
+              "text": "// BUG 1"
+            },
+            {
+              "re": 5.443,
+              "spillover": 0.921,
+              "text": "// BUG 4"
+            },
+            {
+              "re": 5.443,
+              "spillover": 0.922,
+              "text": ".pending.delete(url);"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 1,
+          "prefill_tok_s": 194.3,
+          "prompt_tokens": 65,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.445,
+          "router_entropy_mean": 5.417,
+          "router_topk_mass_mean": 0.093,
+          "router_topk_mass_min": 0.078,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "# Fixing the Async Request Queue: State Machine + Leak-Free Implementation\n\n## The Bugs in the Original Pattern\n\n```typescript\n// \u274c BUGGY ORIGINAL \u2014 for reference\nclass RequestQueue {\n  private pending: Map<string, AbortController> = new Map();\n\n  async fetch(url: string): Promise<Response> {\n    const controller = new AbortController();\n    this.pending.set(url, controller);\n\n    // BUG 1: Listener leak \u2014 signal listener never removed on settle\n    controller.signal.addEventListener('abort', () => {\n      console.log('aborted'); // closure captures everything forever\n    });\n\n    // BUG 2: Out-of-order resolution \u2014 no sequencing guard\n    const res = await fetch(url, { signal: controller.signal });\n\n    // BUG 3: Stale entry \u2014 map entry never cleaned up on success\n    this.pending.delete(url);\n    return res;\n  }\n\n  cancel(url: string) {\n    this.pending.get(url)?.abort();\n    // BUG 4: Entry left in map after abort\n  }\n}\n```\n\n**Four distinct bugs**: listener leak, out-of-order resolution, stale map entries, and no cleanup on abort.\n\n---\n\n##",
+        "reasoning_content": "",
+        "prompt_id": "ts_01",
+        "domain": "typescript_debug",
+        "prompt": "Given a TypeScript async request queue that leaks AbortController listeners and resolves out-of-order responses when rapid input cancels prior fetches, write a clean discriminated-union state machine and fixed implementation without `any`.",
+        "b4t_dflash": {
+          "run_id": "1798652075494-37f5c108",
+          "telemetry_file": "telemetry/1798652075494-37f5c108.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 169,
+          "dflash_rounds": 87,
+          "avg_tokens_per_step": 2.931,
+          "accepted_fraction": 0.6627,
+          "mean_entropy_h": 0.4657,
+          "mean_top1_prob": 0.8552
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652076085-8",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.1435,
+        "ttft_ms": 565.61,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 95,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 351
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 71.5,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.45,
+              "spillover": 0.921,
+              "text": "(\"user:1\")"
+            },
+            {
+              "re": 5.449,
+              "spillover": 0.925,
+              "text": "t4: get(\""
+            },
+            {
+              "re": 5.448,
+              "spillover": 0.926,
+              "text": "get(\"user:1\")"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 7,
+          "pld_rounds": 3,
+          "prefill_tok_s": 175.1,
+          "prompt_tokens": 95,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.45,
+          "router_entropy_mean": 5.42,
+          "router_topk_mass_mean": 0.09,
+          "router_topk_mass_min": 0.074,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "# Debugging the Promise Cache Poisoning Bug\n\n## The Bug: Rejected Promises Are Cached Forever\n\n```typescript\n// \u274c BUGGY CODE\nconst cache = new Map<string, Promise<Data>>();\n\nasync function get(k: string) {\n  if (!cache.has(k)) cache.set(k, fetchData(k));\n  return cache.get(k)!;\n}\n```\n\n### Step-by-Step Failure Trace\n\n```\nTimeline of events:\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n t1: get(\"user:1\")  \u2192 fetchData(\"user:1\") REJECTS (network blip)\n                      cache now holds: { \"user:1\" \u2192 rejected Promise }\n\n t2: get(\"user:1\")  \u2192 cache.has(\"user:1\") === true\n                      returns the SAME rejected Promise\n                      \u274c Caller gets an error\n\n t3: get(\"user:1\")  \u2192 same thing. Forever.\n                      \u274c The cache is permanently poisoned.\n\n t4: get(\"user:1\")  \u2192 still broken. Nothing ever removes the entry.\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n```\n\n**Root cause:** `Promise` objects are immutable once settled.",
+        "reasoning_content": "",
+        "prompt_id": "ts_02",
+        "domain": "typescript_debug",
+        "prompt": "Debug this TypeScript bug and provide the fixed code: `const cache = new Map<string, Promise<Data>>(); async function get(k: string) { if (!cache.has(k)) cache.set(k, fetchData(k)); return cache.get(k)!; }` \u2014 explain how rejected promises poison the cache permanently and fix it with TTL + in-flight deduplication.",
+        "b4t_dflash": {
+          "run_id": "1798652079664-3244af6a",
+          "telemetry_file": "telemetry/1798652079664-3244af6a.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 174,
+          "dflash_rounds": 82,
+          "avg_tokens_per_step": 3.11,
+          "accepted_fraction": 0.6824,
+          "mean_entropy_h": 0.4165,
+          "mean_top1_prob": 0.8637
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652080064-9",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.0621,
+        "ttft_ms": 377.57,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 68,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 324
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 69.5,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.444,
+              "spillover": 0.915,
+              "text": "\" if not specified) */"
+            },
+            {
+              "re": 5.44,
+              "spillover": 0.917,
+              "text": "\\n) */"
+            },
+            {
+              "re": 5.44,
+              "spillover": 0.913,
+              "text": ": Incremental UTF-8"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 9,
+          "pld_rounds": 3,
+          "prefill_tok_s": 192.5,
+          "prompt_tokens": 68,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.444,
+          "router_entropy_mean": 5.409,
+          "router_topk_mass_mean": 0.099,
+          "router_topk_mass_min": 0.083,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "```typescript\n// sse-parser.ts\n// Strict SSE (Server-Sent Events) line parser over a ReadableStream<Uint8Array>.\n// Handles UTF-8 multi-byte characters split across chunks, CRLF/LF/CR framing,\n// and never drops the final event when the stream ends.\n\n// \u2500\u2500\u2500 Types \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nexport interface SSEEvent {\n  /** The event type (defaults to \"message\" if not specified) */\n  type: string;\n  /** The concatenated data payload (lines joined with \\n) */\n  data: string;\n  /** The last event ID, if any */\n  lastEventId: string | null;\n  /** Retry interval in ms, if specified */\n  retry: number | null;\n}\n\nexport type SSEEventHandler = (event: SSEEvent) => void;\nexport type SSEErrorHandler = (error: unknown) => void;\n\n// \u2500\u2500\u2500 Internal: Incremental UTF-8 Decoder \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n/**\n * Wraps TextDecoder with { stream: true } to handle multi-byte characters\n * split across chunk boundaries. The decoder buffers incomplete sequences\n *",
+        "reasoning_content": "",
+        "prompt_id": "ts_03",
+        "domain": "typescript_debug",
+        "prompt": "Write a strict TypeScript SSE (Server-Sent Events) line parser over a ReadableStream<Uint8Array> that handles UTF-8 multi-byte characters split across chunks and CRLF/LF framing without dropping final events.",
+        "b4t_dflash": {
+          "run_id": "1798652083749-5974e3e9",
+          "telemetry_file": "telemetry/1798652083749-5974e3e9.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 169,
+          "dflash_rounds": 87,
+          "avg_tokens_per_step": 2.931,
+          "accepted_fraction": 0.6627,
+          "mean_entropy_h": 0.3491,
+          "mean_top1_prob": 0.8821
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652084235-10",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 3.4234,
+        "ttft_ms": 379.26,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 61,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 317
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 84.1,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.444,
+              "spillover": 0.919,
+              "text": "public readonly bytesAvailable: number"
+            },
+            {
+              "re": 5.442,
+              "spillover": 0.923,
+              "text": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+            },
+            {
+              "re": 5.44,
+              "spillover": 0.92,
+              "text": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 11,
+          "pld_rounds": 10,
+          "prefill_tok_s": 171.1,
+          "prompt_tokens": 61,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.444,
+          "router_entropy_mean": 5.412,
+          "router_topk_mass_mean": 0.097,
+          "router_topk_mass_min": 0.077,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "```typescript\n// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n// Error types\n// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nexport class DecodeError extends Error {\n  constructor(\n    message: string,\n    public readonly offset: number,\n    public readonly bytesRequired: number,\n    public readonly bytesAvailable: number,\n  ) {\n    super(message);\n    this.name = \"DecodeError\";\n  }\n}\n\n// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n// Discriminated Result<T, E>\n// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nexport type Result<T, E> =\n  | { readonly tag: \"ok\"; readonly value: T }\n  | { readonly tag: \"error\"; readonly error: E };\n\nexport const Ok = <T>(value: T): Result<T, never> => ({ tag: \"ok\", value });\nexport const Err = <E>(error: E): Result<never, E> => ({ tag: \"error\", error });\n\n// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n// Binary reader\n// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nexport class BinaryReader {\n  #view: DataView;\n  #offset:",
+        "reasoning_content": "",
+        "prompt_id": "ts_04",
+        "domain": "typescript_debug",
+        "prompt": "Write a TypeScript type-safe binary reader class over DataView with bounds checking and a discriminated Result<T, DecodeError> return type, zero non-null assertions, and zero `as` casts.",
+        "b4t_dflash": {
+          "run_id": "1798652087278-82515f05",
+          "telemetry_file": "telemetry/1798652087278-82515f05.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 194,
+          "dflash_rounds": 62,
+          "avg_tokens_per_step": 4.113,
+          "accepted_fraction": 0.7608,
+          "mean_entropy_h": 0.1698,
+          "mean_top1_prob": 0.9408
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652087649-11",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.7763,
+        "ttft_ms": 348.43,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 318
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 59.1,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.446,
+              "spillover": 0.921,
+              "text": "00, 1]."
+            },
+            {
+              "re": 5.44,
+              "spillover": 0.915,
+              "text": "Default  ```js ["
+            },
+            {
+              "re": 5.44,
+              "spillover": 0.919,
+              "text": "()` (ES202"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 0,
+          "prefill_tok_s": 189.5,
+          "prompt_tokens": 62,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.446,
+          "router_entropy_mean": 5.4,
+          "router_topk_mass_mean": 0.098,
+          "router_topk_mass_min": 0.079,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "# Why `Array.prototype.sort()` Behaves the Way It Does\n\n## Historical & Design Reasons for In-Place Mutation\n\nJavaScript was created in 1995 with performance and memory constraints in mind. The in-place mutation design of `sort()` traces back to several factors:\n\n1. **Memory efficiency**: Early JavaScript engines had very limited memory. Copying arrays for every sort would double memory usage \u2014 unacceptable for the era.\n2. **C-level semantics**: The original implementation was modeled after C's `qsort()`, which operates on the original buffer.\n3. **Performance**: Avoiding allocation of a new array (and the associated GC pressure) was prioritized. Sorting is often called in hot loops, and mutation avoids intermediate garbage.\n4. **Simplicity of the early spec**: The original ECMA-262 spec (1997) was minimal. There was no concept of \"immutable array methods\" \u2014 that idea only emerged much later with `Array.prototype.toSorted()` (ES2023).\n\n## Why Lexicographic Comparison by Default\n\n```js\n[10, 9, 100, 1].sort(); // \u2192 [1, 10, 1",
+        "reasoning_content": "",
+        "prompt_id": "ts_05",
+        "domain": "typescript_debug",
+        "prompt": "Explain why `Array.prototype.sort()` mutates in place and compares numbers lexicographically by default in JS/TS, then write a generic immutable binary-search insertion helper with a typed comparator.",
+        "b4t_dflash": {
+          "run_id": "1798652091981-975e784d",
+          "telemetry_file": "telemetry/1798652091981-975e784d.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 146,
+          "dflash_rounds": 110,
+          "avg_tokens_per_step": 2.318,
+          "accepted_fraction": 0.5725,
+          "mean_entropy_h": 0.6806,
+          "mean_top1_prob": 0.7795
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652092793-12",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.1057,
+        "ttft_ms": 773.35,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 127,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 383
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 74.8,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.441,
+              "spillover": 0.92,
+              "text": "K\u00d7N) -"
+            },
+            {
+              "re": 5.439,
+              "spillover": 0.916,
+              "text": ", unquantized)"
+            },
+            {
+              "re": 5.439,
+              "spillover": 0.92,
+              "text": "with group size G=3"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 4,
+          "pld_rounds": 2,
+          "prefill_tok_s": 195.9,
+          "prompt_tokens": 127,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.441,
+          "router_entropy_mean": 5.41,
+          "router_topk_mass_mean": 0.095,
+          "router_topk_mass_min": 0.08,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "# Exact Arithmetic Intensity of Quantized 4-bit GEMM with Group Quantization\n\n## Problem Setup\n\nWe have:\n- **GEMM**: C = A \u00d7 W^T, where A is M\u00d7K, W is N\u00d7K, C is M\u00d7K (wait \u2014 let me re-read)\n\nActually, let me clarify the dimensions. The GEMM is C = A \u00d7 W^T where:\n- A is M\u00d7K\n- W is N\u00d7K (so W^T is K\u00d7N)\n- C is M\u00d7N\n\n**Quantization scheme**: W is quantized to 4-bit with group size G=32 along the K dimension, with BF16 scale and bias per group.\n\n## Step 1: Count the FLOPs\n\nThe matrix multiply C = A \u00d7 W^T performs M\u00d7N dot products of length K.\n\n$$\\text{FLOPs} = 2MNK$$\n\n(The factor of 2 accounts for one multiply and one add per element.)\n\n## Step 2: Count the Bytes\n\n### Matrix A (BF16, unquantized)\n$$\\text{Bytes}_A = M \\times K \\",
+        "reasoning_content": "",
+        "prompt_id": "math_01",
+        "domain": "math_reasoning",
+        "prompt": "Derive the exact arithmetic intensity (FLOPs per byte) of a quantized 4-bit GEMM `C = A * W^T` with matrix dimensions M x K and N x K, group size G=32 with BF16 scale and bias per group, and compute the ridge-point batch size M* for an Apple M4 Max (14.6 TFLOPS AMX, 546 GB/s) vs Apple M1 Max (400 GB/s).",
+        "b4t_dflash": {
+          "run_id": "1798652096217-698ec7ab",
+          "telemetry_file": "telemetry/1798652096217-698ec7ab.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 175,
+          "dflash_rounds": 81,
+          "avg_tokens_per_step": 3.148,
+          "accepted_fraction": 0.6863,
+          "mean_entropy_h": 0.3677,
+          "mean_top1_prob": 0.8708
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652096654-13",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 3.5067,
+        "ttft_ms": 420.08,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 80,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 336
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 82.9,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.44,
+              "spillover": 0.919,
+              "text": "\\sim q(x)$"
+            },
+            {
+              "re": 5.439,
+              "spillover": 0.923,
+              "text": "= P(\\text{output"
+            },
+            {
+              "re": 5.438,
+              "spillover": 0.92,
+              "text": "(x)}\\right)$"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 0,
+          "prefill_tok_s": 203.2,
+          "prompt_tokens": 80,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.44,
+          "router_entropy_mean": 5.402,
+          "router_topk_mass_mean": 0.098,
+          "router_topk_mass_min": 0.077,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "# Proof: Speculative Decoding Rejection Sampling Yields Exact Samples from $p(x)$\n\n## Setup\n\nWe have:\n- **Target distribution** $p(x)$\n- **Draft distribution** $q(x)$\n\nThe algorithm for a single token:\n1. Sample $x \\sim q(x)$\n2. Accept $x$ with probability $\\min\\left(1, \\frac{p(x)}{q(x)}\\right)$\n3. If rejected, resample from the residual distribution $r(x) = \\frac{\\max(0, p(x) - q(x))}{Z}$, where $Z = \\sum_x \\max(0, p(x) - q(x))$ (or equivalently, the normalized residual).\n\nWe want to show the output distribution equals $p(x)$.\n\n## Proof\n\nLet $A$ denote the event of accepting the draft sample. We compute the probability that the algorithm outputs a specific value $x$.\n\n### Step 1: Decompose the output distribution\n\nThe output $x$ arises in two mutually exclusive ways:\n\n$$P(\\text{output} = x) = P(\\text{output} = x \\mid A) \\cdot P(A)",
+        "reasoning_content": "",
+        "prompt_id": "math_02",
+        "domain": "math_reasoning",
+        "prompt": "Prove that standard speculative decoding rejection sampling with target distribution p(x) and draft distribution q(x) \u2014 accepting with probability min(1, p(x)/q(x)) and resampling from norm(max(0, p - q)) on rejection \u2014 yields exact samples from p(x).",
+        "b4t_dflash": {
+          "run_id": "1798652099742-1bd03f3a",
+          "telemetry_file": "telemetry/1798652099742-1bd03f3a.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 183,
+          "dflash_rounds": 73,
+          "avg_tokens_per_step": 3.493,
+          "accepted_fraction": 0.7176,
+          "mean_entropy_h": 0.3207,
+          "mean_top1_prob": 0.8857
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652100318-14",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 3.5301,
+        "ttft_ms": 570.21,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 95,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 351
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 86.1,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.44,
+              "spillover": 0.918,
+              "text": "00 | n) -"
+            },
+            {
+              "re": 5.439,
+              "spillover": 0.916,
+              "text": "6400`"
+            },
+            {
+              "re": 5.439,
+              "spillover": 0.919,
+              "text": "-------|------|----------|"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 14,
+          "pld_rounds": 4,
+          "prefill_tok_s": 177.4,
+          "prompt_tokens": 95,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.44,
+          "router_entropy_mean": 5.403,
+          "router_topk_mass_mean": 0.098,
+          "router_topk_mass_min": 0.077,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "# Why `as_type<half>(0x6400 | n) - 1024.0h` is Bit-Exact for n \u2208 {0, \u2026, 15}\n\n## IEEE 754 Binary16 Layout\n\n| Field | Bits | Position |\n|-------|------|----------|\n| Sign | 1 | bit 15 |\n| Exponent (biased) | 5 | bits 14\u201310 |\n| Mantissa (fraction) | 10 | bits 9\u20130 |\n\nValue formula (normalized, positive):\n\n$$\\text{value} = 2^{E - 15} \\times (1 + M/1024)$$\n\nwhere $E$ is the biased exponent and $M$ is the 10-bit mantissa integer.\n\n## Step 1: Decode the Constant `0x6400`\n\nWrite `0x6400` in binary:\n\n```\n0x6400 = 0110 0100 0000 0000\n          |   |\n          |   +-- bits 9-0",
+        "reasoning_content": "",
+        "prompt_id": "math_03",
+        "domain": "math_reasoning",
+        "prompt": "Show why the FP16 bit trick `as_type<half>(0x6400 | n) - 1024.0h` is bit-exact for every 4-bit unsigned integer n in 0..15 by inspecting the IEEE 754 binary16 sign, exponent, and mantissa fields.",
+        "b4t_dflash": {
+          "run_id": "1798652103291-3c3a19f2",
+          "telemetry_file": "telemetry/1798652103291-3c3a19f2.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 189,
+          "dflash_rounds": 67,
+          "avg_tokens_per_step": 3.806,
+          "accepted_fraction": 0.7412,
+          "mean_entropy_h": 0.2749,
+          "mean_top1_prob": 0.9087
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652104071-15",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.1102,
+        "ttft_ms": 747.22,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 126,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 382
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 76.7,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.447,
+              "spillover": 0.924,
+              "text": "q k \\leq S"
+            },
+            {
+              "re": 5.443,
+              "spillover": 0.923,
+              "text": "0.25$ is"
+            },
+            {
+              "re": 5.442,
+              "spillover": 0.921,
+              "text": "where $c(S)$ is"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 2,
+          "prefill_tok_s": 195.5,
+          "prompt_tokens": 126,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.447,
+          "router_entropy_mean": 5.416,
+          "router_topk_mass_mean": 0.09,
+          "router_topk_mass_min": 0.076,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "# Break-even Accepted Tokens for Speculative Verification\n\n## Setup\n\nLet me define the break-even condition. In speculative decoding:\n\n- **Autoregressive baseline**: generates tokens one at a time, cost per token = 1.0\n- **Speculative round**: draft $S$ tokens, verify them in parallel, accept some number $k$ (where $1 \\leq k \\leq S$)\n\nThe cost of a speculative round with draft length $S$ is:\n\n$$\\text{Cost}_{\\text{spec}}(S) = c(S) + d$$\n\nwhere $c(S)$ is the relative cost of the verification step for $S$ tokens, and $d = 0.25$ is the draft overhead.\n\nThe autoregressive cost to produce the same $k$ accepted tokens is:\n\n$$\\text{Cost}_{\\text{AR}}(k) = k \\cdot 1.0 = k$$\n\n**Break-even** occurs when the speculative round costs the same as autoregressively producing the accepted tokens:\n\n$$c(S) + d = k^*$$\n\nSo the break-even expected accepted tokens per round is:\n\n$$\\boxed{k^* = c(S",
+        "reasoning_content": "",
+        "prompt_id": "math_04",
+        "domain": "math_reasoning",
+        "prompt": "A speculative verifier has relative step cost c(S) compared to autoregressive S=1 (c(1)=1.0), plus draft overhead d=0.25. For M4 Max c(4)=1.50, c(8)=2.23 and for M1 Max c(4)=2.41, c(8)=2.66. Solve for the exact break-even expected accepted tokens per round for S=4 and S=8 on both chips.",
+        "b4t_dflash": {
+          "run_id": "1798652107407-2bb97f19",
+          "telemetry_file": "telemetry/1798652107407-2bb97f19.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 179,
+          "dflash_rounds": 77,
+          "avg_tokens_per_step": 3.312,
+          "accepted_fraction": 0.702,
+          "mean_entropy_h": 0.3903,
+          "mean_top1_prob": 0.863
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652108098-16",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 3.1801,
+        "ttft_ms": 641.13,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 122,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 378
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 100.7,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.451,
+              "spillover": 0.923,
+              "text": "(cache only window, K"
+            },
+            {
+              "re": 5.45,
+              "spillover": 0.92,
+              "text": "tensors | both cached |"
+            },
+            {
+              "re": 5.446,
+              "spillover": 0.924,
+              "text": "window, K + V):"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 8,
+          "pld_rounds": 3,
+          "prefill_tok_s": 199.2,
+          "prompt_tokens": 122,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.451,
+          "router_entropy_mean": 5.414,
+          "router_topk_mass_mean": 0.091,
+          "router_topk_mass_min": 0.073,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "# Hybrid Transformer KV Cache Memory Footprint\n\n## Setup & Parameters\n\n| Parameter | Value |\n|---|---|\n| Full-attention layers | 13 |\n| Sliding-window layers | 39 |\n| KV heads | 4 |\n| head_dim | 256 |\n| Sequence length (L) | 8192 |\n| Sliding window | 4096 |\n| K and V tensors | both cached |\n\n## Step 1 \u2014 Elements per Layer\n\n**Full-attention layers** (cache full sequence, K + V):\n\n$$2 \\times 4 \\times 256 \\times 8192 = 16{,}777{,}216 \\text{ elements/layer}$$\n\n**Sliding-window layers** (cache only window, K + V):\n\n$$2 \\times 4 \\times 256 \\times 4096 = 8{,}388{,}608 \\text{ elements/layer}$$\n\n## Step 2 \u2014 Total Elements Across All Layers\n\n$$\\text{Total} = (13 \\times 16",
+        "reasoning_content": "",
+        "prompt_id": "math_05",
+        "domain": "math_reasoning",
+        "prompt": "Compute the exact memory footprint in megabytes for a hybrid Transformer KV cache with 13 full-attention layers (4 KV heads, head_dim=256) and 39 sliding-window layers (window=4096, 4 KV heads, head_dim=256) at sequence length L=8192 in BF16 vs Q8_32 (1 byte/elem + 2-byte BF16 scale per 32 elements).",
+        "b4t_dflash": {
+          "run_id": "1798652110640-b4747ef7",
+          "telemetry_file": "telemetry/1798652110640-b4747ef7.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 201,
+          "dflash_rounds": 55,
+          "avg_tokens_per_step": 4.636,
+          "accepted_fraction": 0.7882,
+          "mean_entropy_h": 0.2621,
+          "mean_top1_prob": 0.9103
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652111039-17",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 3.9307,
+        "ttft_ms": 447.76,
+        "sse_chunks": 196,
+        "finish_reason": "stop",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 196,
+          "prompt_tokens": 69,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 265
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 196,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 55.2,
+          "gen_tokens": 196,
+          "hesitation_hotspots": [],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 0,
+          "prefill_tok_s": 194.3,
+          "prompt_tokens": 69,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.419,
+          "router_entropy_mean": 5.395,
+          "router_topk_mass_mean": 0.098,
+          "router_topk_mass_min": 0.086,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "Every GPU thread gets a fixed allocation of physical registers at launch. When a Metal kernel's register demand exceeds this per-thread budget, the compiler inserts spill code: values are written to and read back from thread-local memory (device VRAM). This causes a latency cliff because VRAM access costs hundreds of cycles versus single-cycle register reads, and the compiler must insert explicit load/store instructions that serialize execution and increase instruction count.\n\nApple9 (M3-class) Dynamic Caching addresses this by letting the hardware allocate registers dynamically at runtime rather than statically at compile time. Threads that need fewer registers release them back to a shared pool, which can then be reassigned to threads that need more. This reduces the probability that any given thread exceeds its allocation, cutting spill events. The hardware tracks actual register usage per warp and rebalances on the fly, so kernels with variable or unpredictable register pressure no longer force a worst-case static allocation that triggers spilling for the majority of threads.",
+        "reasoning_content": "",
+        "prompt_id": "prose_01",
+        "domain": "concise_prose",
+        "prompt": "In plain technical English (under 180 words), explain why a fixed GPU register file causes a sudden latency cliff when a Metal kernel spills registers to thread-local memory, and how Apple9 Dynamic Caching mitigates it.",
+        "b4t_dflash": {
+          "run_id": "1798652114591-ea0b0733",
+          "telemetry_file": "telemetry/1798652114591-ea0b0733.b4t",
+          "b4t_tokens": 196,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 195,
+          "dflash_accepted_tokens": 101,
+          "dflash_rounds": 95,
+          "avg_tokens_per_step": 2.053,
+          "accepted_fraction": 0.5179,
+          "mean_entropy_h": 0.8317,
+          "mean_top1_prob": 0.745
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652114940-18",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.6066,
+        "ttft_ms": 330.12,
+        "sse_chunks": 233,
+        "finish_reason": "stop",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 233,
+          "prompt_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 293
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 233,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 54.6,
+          "gen_tokens": 233,
+          "hesitation_hotspots": [
+            {
+              "re": 5.432,
+              "spillover": 0.914,
+              "text": "Every one of the 8"
+            },
+            {
+              "re": 5.431,
+              "spillover": 0.918,
+              "text": "-heavy but deterministic; sparse Mo"
+            },
+            {
+              "re": 5.419,
+              "spillover": 0.912,
+              "text": "**Dense"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 0,
+          "prefill_tok_s": 192.8,
+          "prompt_tokens": 60,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.432,
+          "router_entropy_mean": 5.407,
+          "router_topk_mass_mean": 0.094,
+          "router_topk_mass_min": 0.082,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "**Dense Transformer:** Every one of the 8 candidate tokens passes through the full feed-forward network (FFN). The model computes all parameters for each token sequentially or in parallel, producing a logit distribution per position. Verification cost scales linearly with token count times full model width.\n\n**Sparse MoE:** Each token is routed to a subset of FFN \"experts\" (e.g., 2 of 64) by a learned gating network. During verification, the same routing logic applies per token, but only the selected experts execute. The remaining experts are skipped entirely. This reduces per-token compute while keeping total parameter count high.\n\n**Key difference in verification:** A dense model must evaluate all parameters for every candidate token. A sparse MoE model evaluates only the activated experts per token, so wall-clock verification time drops proportionally to the sparsity ratio. However, routing decisions can differ between draft and target models, potentially lowering acceptance rates if the draft model's gating diverges from the target's.\n\nIn short: dense verification is compute-heavy but deterministic; sparse MoE verification is cheaper per token but introduces routing mismatch risk.",
+        "reasoning_content": "",
+        "prompt_id": "prose_02",
+        "domain": "concise_prose",
+        "prompt": "In plain technical English (under 180 words), explain the difference between a dense Transformer and a sparse Mixture-of-Experts model during speculative verification of 8 candidate tokens.",
+        "b4t_dflash": {
+          "run_id": "1798652119206-519a8fb6",
+          "telemetry_file": "telemetry/1798652119206-519a8fb6.b4t",
+          "b4t_tokens": 233,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 232,
+          "dflash_accepted_tokens": 120,
+          "dflash_rounds": 113,
+          "avg_tokens_per_step": 2.053,
+          "accepted_fraction": 0.5172,
+          "mean_entropy_h": 0.7667,
+          "mean_top1_prob": 0.7463
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652119762-19",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 5.1657,
+        "ttft_ms": 523.39,
+        "sse_chunks": 244,
+        "finish_reason": "stop",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 244,
+          "prompt_tokens": 83,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 327
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 244,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 52.6,
+          "gen_tokens": 244,
+          "hesitation_hotspots": [
+            {
+              "re": 5.435,
+              "spillover": 0.922,
+              "text": "fixed thread pool (e.g"
+            },
+            {
+              "re": 5.428,
+              "spillover": 0.919,
+              "text": "into efficient readahead batches."
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 5,
+          "pld_rounds": 1,
+          "prefill_tok_s": 165.5,
+          "prompt_tokens": 83,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.435,
+          "router_entropy_mean": 5.396,
+          "router_topk_mass_mean": 0.098,
+          "router_topk_mass_min": 0.078,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "**Postmortem: madvise(MADV_WILLNEED) Stall on Large mmap**\n\n**Root Cause:** On macOS, `madvise(MADV_WILLNEED)` on a 12.8 GB random-access mmap triggers synchronous page-in. The kernel's VM subsystem treats the hint as a blocking request when the file exceeds certain thresholds or when the VFS layer cannot satisfy the request from its internal prefetch queues. Unlike Linux (which queues async readahead), macOS's UPL (Unified Pager Logic) can block the calling thread while it walks the page table and issues I/O for the full range\u2014especially under memory pressure or with non-sequential access patterns where the kernel cannot coalesce requests into efficient readahead batches.\n\n**Impact:** The calling thread stalls for seconds to minutes, blocking the application's main execution path.\n\n**Fix:** A fixed thread pool (e.g., GCD concurrent queue with bounded parallelism) dispatches `madvise` calls asynchronously. This decouples prefetch from the caller's execution, allowing the main thread to continue while worker threads absorb the blocking kernel calls. Bounding the pool size prevents I/O saturation while still overlapping prefetch with computation.",
+        "reasoning_content": "",
+        "prompt_id": "prose_03",
+        "domain": "concise_prose",
+        "prompt": "Write a concise postmortem summary (under 180 words) explaining why calling macOS madvise(MADV_WILLNEED) on a random-access 12.8 GB mmap file stalls the calling thread instead of prefetching asynchronously, and how a fixed thread pool solves it.",
+        "b4t_dflash": {
+          "run_id": "1798652124402-566a5f1b",
+          "telemetry_file": "telemetry/1798652124402-566a5f1b.b4t",
+          "b4t_tokens": 244,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 243,
+          "dflash_accepted_tokens": 122,
+          "dflash_rounds": 122,
+          "avg_tokens_per_step": 1.992,
+          "accepted_fraction": 0.5021,
+          "mean_entropy_h": 0.8954,
+          "mean_top1_prob": 0.7269
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652124754-20",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 5.169,
+        "ttft_ms": 329.71,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 59,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 315
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 52.9,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.446,
+              "spillover": 0.924,
+              "text": "ates measurements between kernel A and"
+            },
+            {
+              "re": 5.431,
+              "spillover": 0.917,
+              "text": "**Interleaved A/B"
+            },
+            {
+              "re": 5.423,
+              "spillover": 0.912,
+              "text": "so sequential benchmarks (A then"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 0,
+          "prefill_tok_s": 191.9,
+          "prompt_tokens": 59,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.446,
+          "router_entropy_mean": 5.395,
+          "router_topk_mass_mean": 0.096,
+          "router_topk_mass_min": 0.076,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "## Why Interleaved A/B Benchmarking with a Control Kernel Is Necessary on Apple Silicon\n\nApple Silicon laptops exhibit significant run-to-run latency variance due to several hardware and software factors:\n\n**Thermal throttling** \u2014 The unified, compact chassis has limited thermal headroom. Sustained GPU load causes dynamic frequency scaling, so sequential benchmarks (A then B) conflate kernel differences with thermal state drift.\n\n**Dynamic Voltage and Frequency Scaling (DVFS)** \u2014 The GPU scheduler adjusts clock rates based on workload history and power state. Without interleaving, one kernel may consistently benefit from higher sustained clocks simply because it ran second after the GPU \"warmed up.\"\n\n**Unified memory pressure** \u2014 macOS memory management and compressor activity can shift between runs, altering memory bandwidth availability unpredictably.\n\n**Interleaved A/B testing** alternates measurements between kernel A and kernel B within the same thermal and scheduling window, canceling out time-correlated confounds.\n\n**The untouched control kernel** (baseline) provides a reference to detect whether observed differences are real or artifacts of the measurement environment itself. If the control's own results drift, you know external factors\u2014not your code\u2014are responsible.\n\nThis methodology isolates the variable you actually care about: the kernel implementation",
+        "reasoning_content": "",
+        "prompt_id": "prose_04",
+        "domain": "concise_prose",
+        "prompt": "In plain technical English (under 180 words), explain why interleaved A/B benchmarking with an untouched control kernel is necessary when measuring GPU latency on Apple Silicon laptops.",
+        "b4t_dflash": {
+          "run_id": "1798652129596-706e50fd",
+          "telemetry_file": "telemetry/1798652129596-706e50fd.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 126,
+          "dflash_rounds": 129,
+          "avg_tokens_per_step": 1.977,
+          "accepted_fraction": 0.4941,
+          "mean_entropy_h": 0.7557,
+          "mean_top1_prob": 0.7522
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652129965-21",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.0,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 5.2479,
+        "ttft_ms": 366.71,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 67,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 323
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 52.3,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 0,
+          "prefill_tok_s": 203,
+          "prompt_tokens": 67,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.429,
+          "router_entropy_mean": 5.397,
+          "router_topk_mass_mean": 0.098,
+          "router_topk_mass_min": 0.083,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "**Architecture Note: Zero-Dependency Rust + Metal FFI for On-Device 30B LoRA Training**\n\nThis architecture eliminates Python interpreter overhead, GIL contention, and CUDA runtime bloat by replacing the standard PyTorch stack with a lean Rust core and raw Objective-C Metal bindings.\n\n**Core Design:**\n\n1.  **Rust Compute Kernel:** Training logic (forward/backward passes, gradient accumulation, LoRA adapter injection) is implemented in pure Rust using `no_std`-compatible patterns where possible. Rust\u2019s zero-cost abstractions and compile-time memory safety replace Python\u2019s dynamic dispatch, eliminating per-op interpreter latency.\n\n2.  **Raw Metal FFI via Objective-C:** Instead of wrapping Metal through MoltenVK or Vulkan layers, the system calls Apple\u2019s Metal Performance Shaders (MPS) and custom Metal compute shaders directly via Objective-C FFI. This bypasses CUDA runtime initialization, driver-level context switching, and NVIDIA-specific memory management\u2014critical on Apple Silicon where unified memory architecture makes CUDA irrelevant.\n\n3.  **Static Linking, No Runtime:** The final binary statically links Rust\u2019s std library and Metal framework symbols. No Python runtime, no libcudart.so, no pip-installed wheels. Result: sub",
+        "reasoning_content": "",
+        "prompt_id": "prose_05",
+        "domain": "concise_prose",
+        "prompt": "Write a crisp technical architecture note (under 180 words) describing how zero-dependency Rust + raw Objective-C Metal FFI eliminates Python/CUDA runtime overhead for on-device 30B LoRA training.",
+        "b4t_dflash": {
+          "run_id": "1798652134859-023046f8",
+          "telemetry_file": "telemetry/1798652134859-023046f8.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 128,
+          "dflash_rounds": 127,
+          "avg_tokens_per_step": 2.008,
+          "accepted_fraction": 0.502,
+          "mean_entropy_h": 0.5382,
+          "mean_top1_prob": 0.8221
+        }
+      }
+    ],
+    "b4_fast_stochastic_5": [
+      {
+        "trace_id": "chatcmpl-qt-1798652135368-22",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.6,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 3.7343,
+        "ttft_ms": 482.34,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 70,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 326
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 78.6,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.447,
+              "spillover": 0.92,
+              "text": ", // read index  ("
+            },
+            {
+              "re": 5.444,
+              "spillover": 0.92,
+              "text": "(owned by producer)"
+            },
+            {
+              "re": 5.437,
+              "spillover": 0.915,
+              "text": "new() -> Self {"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 0,
+          "prefill_tok_s": 193.8,
+          "prompt_tokens": 70,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.447,
+          "router_entropy_mean": 5.399,
+          "router_topk_mass_mean": 0.102,
+          "router_topk_mass_min": 0.08,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "```rust\nuse core::sync::atomic::{AtomicUsize, Ordering};\n\npub struct RingBuffer<T, const CAP: usize> {\n    buffer: [core::mem::MaybeUninit<T>; CAP],\n    head: AtomicUsize, // write index (owned by producer)\n    tail: AtomicUsize, // read index  (owned by consumer)\n}\n\nimpl<T, const CAP: usize> RingBuffer<T, CAP> {\n    const fn new() -> Self {\n        Self {\n            buffer: unsafe { core::mem::transmute([0u8; core::mem::size_of::<core::mem::MaybeUninit<T>>() * CAP]) },\n            head: AtomicUsize::new(0),\n            tail: AtomicUsize::new(0),\n        }\n    }\n\n    /// Push an item into the buffer. Returns `Err(item)` if full.\n    pub fn push(&self, val: T) -> Result<(), T> {\n        let head = self.head.load(Ordering::Relaxed);\n        let tail = self.tail.load(Ordering::Acquire);\n\n        if (head.wrapping_sub(tail)) % CAP == 0",
+        "reasoning_content": "",
+        "prompt_id": "rust_01",
+        "domain": "rust_systems",
+        "prompt": "Write a lock-free bounded SPSC ring buffer in Rust using core::sync::atomic::AtomicUsize with Acquire/Release ordering, power-of-two capacity, and safe push/pop methods. Keep the code self-contained and concise.",
+        "b4t_dflash": {
+          "run_id": "1798652138623-f57ceca1",
+          "telemetry_file": "telemetry/1798652138623-f57ceca1.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 191,
+          "dflash_rounds": 65,
+          "avg_tokens_per_step": 3.923,
+          "accepted_fraction": 0.749,
+          "mean_entropy_h": 0.1098,
+          "mean_top1_prob": 0.9621
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652139002-23",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.6,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.97,
+        "ttft_ms": 346.28,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 70,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 326
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 55.4,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.447,
+              "spillover": 0.921,
+              "text": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+            },
+            {
+              "re": 5.44,
+              "spillover": 0.913,
+              "text": "or nullptr to skip)"
+            },
+            {
+              "re": 5.436,
+              "spillover": 0.916,
+              "text": "*weight         [[buffer"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 0,
+          "prefill_tok_s": 215.5,
+          "prompt_tokens": 70,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.447,
+          "router_entropy_mean": 5.403,
+          "router_topk_mass_mean": 0.103,
+          "router_topk_mass_min": 0.079,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "```metal\n#include <metal_stdlib>\nusing namespace metal;\n\n// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n// Buffer layout (caller-managed)\n//   input:  array<constant bfloat&> \u2013 contiguous row of BF16 values\n//   output: device bfloat           \u2013 single scalar result\n//   weight: constant float*        \u2013 learned scale vector (length = n, or nullptr to skip)\n// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nkernel void fused_rmsnorm_row(\n    constant bfloat *input          [[buffer(0)]],\n    device   bfloat *output         [[buffer(1)]],\n    constant float  *weight         [[buffer(2), readonly]],   // optional per-element scale\n    uint     n                      [[buffer(3)]],             // number of elements in the row\n    uint     gid                    [[thread_position_in_grid]])\n{\n    // We launch one threadgroup per row.  The kernel assumes\n    // a single threadgroup with enough threads to cover `n`.\n    // Typical dispatch: threads_per_threadgroup = next_pow2(n) capped at 1024.\n\n    // Each thread loads its",
+        "reasoning_content": "",
+        "prompt_id": "rust_02",
+        "domain": "rust_systems",
+        "prompt": "Write a Metal Shading Language (MSL) compute kernel for fused RMSNorm over a row of BF16 elements using simd_sum and threadgroup memory reduction, outputting BF16. Include the kernel signature and buffer layout.",
+        "b4t_dflash": {
+          "run_id": "1798652143625-c61fc747",
+          "telemetry_file": "telemetry/1798652143625-c61fc747.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 146,
+          "dflash_rounds": 109,
+          "avg_tokens_per_step": 2.339,
+          "accepted_fraction": 0.5725,
+          "mean_entropy_h": 0.6555,
+          "mean_top1_prob": 0.7943
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652143977-24",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.6,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.236,
+        "ttft_ms": 326.62,
+        "sse_chunks": 256,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 65,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 321
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 66.3,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.449,
+              "spillover": 0.919,
+              "text": "this.controllers.clear();"
+            },
+            {
+              "re": 5.448,
+              "spillover": 0.919,
+              "text": "return data;"
+            },
+            {
+              "re": 5.445,
+              "spillover": 0.92,
+              "text": "async fetch(url: string"
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 0,
+          "prefill_tok_s": 216.1,
+          "prompt_tokens": 65,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.449,
+          "router_entropy_mean": 5.417,
+          "router_topk_mass_mean": 0.093,
+          "router_topk_mass_min": 0.08,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "# Fixed Async Request Queue: Discriminated-Union State Machine\n\n## The Bugs in the Original Pattern\n\n```typescript\n// \u274c BUGGY ORIGINAL \u2014 for reference only\nclass BuggyQueue {\n  private controllers: Map<number, AbortController> = new Map();\n  private nextId = 0;\n\n  async fetch(url: string): Promise<any> {           // \u2190 any\n    const id = this.nextId++;\n    const controller = new AbortController();\n    this.controllers.set(id, controller);\n\n    const res = await fetch(url, { signal: controller.signal });\n    const data = await res.json();                    // \u2190 no cancellation check after headers\n    this.controllers.delete(id);                      // \u2190 leaks if aborted before resolution\n    return data;                                      // \u2190 resolves stale response out of order\n  }\n\n  cancelAll() {\n    this.controllers.forEach(c => c.abort());         // \u2190 aborts but never cleans up listeners\n    this.controllers.clear();                         // \u2190 race: in-flight .then still fires\n  }\n}\n```\n\n**Three distinct bugs:**\n\n| Bug | Root Cause | Symptom |\n|-----|-----------|---------|\n| Listener leak | `signal.addEventListener` never removed",
+        "reasoning_content": "",
+        "prompt_id": "ts_01",
+        "domain": "typescript_debug",
+        "prompt": "Given a TypeScript async request queue that leaks AbortController listeners and resolves out-of-order responses when rapid input cancels prior fetches, write a clean discriminated-union state machine and fixed implementation without `any`.",
+        "b4t_dflash": {
+          "run_id": "1798652147840-688eeb70",
+          "telemetry_file": "telemetry/1798652147840-688eeb70.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 172,
+          "dflash_rounds": 83,
+          "avg_tokens_per_step": 3.072,
+          "accepted_fraction": 0.6745,
+          "mean_entropy_h": 0.4123,
+          "mean_top1_prob": 0.8664
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652148506-25",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.6,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 4.2722,
+        "ttft_ms": 591.83,
+        "sse_chunks": 254,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 256,
+          "prompt_tokens": 127,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 383
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 256,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 69.5,
+          "gen_tokens": 256,
+          "hesitation_hotspots": [
+            {
+              "re": 5.44,
+              "spillover": 0.917,
+              "text": "M \u00d7 N output matrix"
+            },
+            {
+              "re": 5.439,
+              "spillover": 0.914,
+              "text": "4-bit quantization -"
+            },
+            {
+              "re": 5.438,
+              "spillover": 0.921,
+              "text": "**BF16** ("
+            }
+          ],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 0,
+          "prefill_tok_s": 225.2,
+          "prompt_tokens": 127,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.44,
+          "router_entropy_mean": 5.41,
+          "router_topk_mass_mean": 0.095,
+          "router_topk_mass_min": 0.079,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "# Exact Arithmetic Intensity of Quantized 4-bit GEMM\n\n## Problem Setup\n\n**Operation:** `C = A \u00d7 W\u1d40` where:\n- **A**: M \u00d7 K matrix (activations)\n- **W**: N \u00d7 K matrix (weights), stored in 4-bit quantization\n- **C**: M \u00d7 N output matrix\n\n**Quantization scheme:** Group-wise along the K dimension with group size G = 32, each group has a BF16 scale and bias.\n\n---\n\n## Step 1: Count Total FLOPs\n\nThe GEMM performs M \u00d7 N dot products of length K:\n\n$$\\text{FLOPs} = 2 \\cdot M \\cdot N \\cdot K$$\n\n(The factor of 2 accounts for multiply + accumulate per element.)\n\n---\n\n## Step 2: Compute Bytes Transferred\n\n### Activations (A): M \u00d7 K matrix\n\nAssuming standard precision for activations \u2014 we'll consider two cases, but let's use **BF16** (2 bytes/element) as the typical case for dequantized/compute-ready activations:\n\n$$\\text{Bytes}_A = M \\cdot K \\cdot 2$$\n\n",
+        "reasoning_content": "",
+        "prompt_id": "math_01",
+        "domain": "math_reasoning",
+        "prompt": "Derive the exact arithmetic intensity (FLOPs per byte) of a quantized 4-bit GEMM `C = A * W^T` with matrix dimensions M x K and N x K, group size G=32 with BF16 scale and bias per group, and compute the ridge-point batch size M* for an Apple M4 Max (14.6 TFLOPS AMX, 546 GB/s) vs Apple M1 Max (400 GB/s).",
+        "b4t_dflash": {
+          "run_id": "1798652152189-69ec1238",
+          "telemetry_file": "telemetry/1798652152189-69ec1238.b4t",
+          "b4t_tokens": 256,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 255,
+          "dflash_accepted_tokens": 178,
+          "dflash_rounds": 78,
+          "avg_tokens_per_step": 3.269,
+          "accepted_fraction": 0.698,
+          "mean_entropy_h": 0.4186,
+          "mean_top1_prob": 0.8521
+        }
+      },
+      {
+        "trace_id": "chatcmpl-qt-1798652152564-26",
+        "requested_model": "b4-fast",
+        "resolved_model": "qwen4-35b-a3b",
+        "temperature": 0.6,
+        "reasoning_effort": "off",
+        "max_tokens": 256,
+        "wall_s": 5.4563,
+        "ttft_ms": 353.65,
+        "sse_chunks": 239,
+        "finish_reason": "stop",
+        "usage": {
+          "cached_tokens": 0,
+          "cartridge_tokens": 0,
+          "completion_tokens": 239,
+          "prompt_tokens": 69,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 308
+        },
+        "decode_profile": {
+          "adaptive_t1": 0,
+          "adaptive_t3": 0,
+          "answer_tokens": 239,
+          "auto_routed_t1": 0,
+          "auto_routed_t3": 0,
+          "cached_prefix": 0,
+          "cartridge_tokens": 0,
+          "decode_tok_s": 46.8,
+          "gen_tokens": 239,
+          "hesitation_hotspots": [],
+          "last_entropy": 0,
+          "model": "qwen4-35b-a3b",
+          "moe_top_k_base": 8,
+          "moe_widened_steps": 0,
+          "mtp_accepted": 0,
+          "mtp_rounds": 0,
+          "pld_accepted": 0,
+          "pld_rounds": 0,
+          "prefill_tok_s": 209,
+          "prompt_tokens": 69,
+          "qsa_budget": 2048,
+          "ror_steer_steps": 0,
+          "routed_tier": "fast",
+          "router_entropy_max": 5.421,
+          "router_entropy_mean": 5.397,
+          "router_topk_mass_mean": 0.097,
+          "router_topk_mass_min": 0.083,
+          "session_id": "default",
+          "spiral_interventions": 0,
+          "think_tokens": 0,
+          "warnings": [],
+          "wsp": {
+            "dt_bias_delta": [
+              0,
+              0,
+              0
+            ],
+            "moe_top_k": 8,
+            "moe_topk_mode": "off",
+            "ple_gate_scale": 1,
+            "qsa_budget": 2048,
+            "router_temp": 1,
+            "shared_expert_gate_scale": 1,
+            "think_close_bias": 0,
+            "think_ramp": null
+          }
+        },
+        "content": "## The Register Spilling Cliff in Metal\n\nGPU kernels are compiled with a fixed register count per thread, determined at shader-build time. When a kernel's actual register demand exceeds this allocation, the compiler inserts spill code that moves excess values to thread-local memory (TMEM)\u2014a slice of device memory backed by L2/L3 cache hierarchy, not on-chip registers. This causes a sudden latency cliff because register access takes ~1 cycle, while spilled accesses hit TMEM which traverses the full memory hierarchy, adding tens to hundreds of cycles per spill. Once spilling begins, performance drops non-linearly: more spills increase pressure on cache, causing eviction cascades and further stalls.\n\n**Apple9 Dynamic Caching** solves this by allocating registers dynamically at execution time rather than statically at compile time. Hardware tracks actual register usage per warp and grants only what's needed from a shared pool. Threads that use fewer registers release them back for others, reducing total footprint without forcing spills. This means kernels near the register boundary no longer face an all-or-nothing cliff\u2014hardware adapts allocation to real demand, keeping most data in fast register storage and minimizing costly TMEM round-trips.",
+        "reasoning_content": "",
+        "prompt_id": "prose_01",
+        "domain": "concise_prose",
+        "prompt": "In plain technical English (under 180 words), explain why a fixed GPU register file causes a sudden latency cliff when a Metal kernel spills registers to thread-local memory, and how Apple9 Dynamic Caching mitigates it.",
+        "b4t_dflash": {
+          "run_id": "1798652157666-403b2482",
+          "telemetry_file": "telemetry/1798652157666-403b2482.b4t",
+          "b4t_tokens": 239,
+          "b4t_flags": 1,
+          "decode_tokens_in_b4t": 238,
+          "dflash_accepted_tokens": 115,
+          "dflash_rounds": 124,
+          "avg_tokens_per_step": 1.919,
+          "accepted_fraction": 0.4832,
+          "mean_entropy_h": 0.8267,
+          "mean_top1_prob": 0.741
+        }
+      }
+    ],
+    "b4_pro_greedy_10": [
+      {
+        "trace_id": "chatcmpl-gl-1798652215698-2",
+        "requested_model": "b4-pro",
+        "resolved_model": "muse-glimmer-1.5-30b-int4",
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "max_tokens": 256,
+        "wall_s": 14.0793,
+        "ttft_ms": 1020.45,
+        "sse_chunks": 247,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 138,
+          "completion_tokens": 256,
+          "prompt_tokens": 188,
+          "prompt_tokens_details": {
+            "cached_tokens": 138
+          },
+          "total_tokens": 444
+        },
+        "decode_profile": {
+          "cached_prefix": 138,
+          "decode_tok_s": 19.3,
+          "dflash_accepted": 153,
+          "dflash_drafted": 403,
+          "dflash_rounds": 102,
+          "family": "glimmer",
+          "gen_tokens": 256,
+          "model": "muse-glimmer-1.5-30b-int4",
+          "prefill_tok_s": 74.1,
+          "prompt_tokens": 188,
+          "routed_tier": "pro",
+          "session_id": "default",
+          "think_tokens": 35
+        },
+        "content": "```rust\nuse core::sync::atomic::{AtomicUsize, Ordering};\nuse core::cell::UnsafeCell;\nuse core::mem::MaybeUninit;\nuse core::ptr;\n\npub struct RingBuffer<T> {\n    // Monotonic counters, never wrap in practice (usize).\n    // head: next index to pop (consumer)\n    // tail: next index to push (producer)\n    head: AtomicUsize,\n    tail: AtomicUsize,\n    mask: usize, // capacity - 1, capacity is power of two\n    buffer: Box<[UnsafeCell<MaybeUninit<T>>]>,\n}\n\n// SPSC: only one producer and one consumer thread may access it.\n// UnsafeCell is safe because head/tail atomics enforce exclusive access\n// to each slot: producer writes only when slot is free, consumer reads\n// only when slot is occupied, and Acquire/Release orders the data access.\nunsafe impl<T: Send> Sync for RingBuffer<T> {}\n\nimpl<T> RingBuffer<T> {\n    pub fn",
+        "reasoning_content": "Write lock-free bounded SPSC ring buffer in Rust using AtomicUsize Acquire/Release, power-of-two capacity, safe push/pop. Self-contained concise.\n\nProvide code.",
+        "prompt_id": "rust_01",
+        "domain": "rust_systems",
+        "prompt": "Write a lock-free bounded SPSC ring buffer in Rust using core::sync::atomic::AtomicUsize with Acquire/Release ordering, power-of-two capacity, and safe push/pop methods. Keep the code self-contained and concise."
+      },
+      {
+        "trace_id": "chatcmpl-gl-1798652229763-3",
+        "requested_model": "b4-pro",
+        "resolved_model": "muse-glimmer-1.5-30b-int4",
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "max_tokens": 256,
+        "wall_s": 13.8891,
+        "ttft_ms": 1026.52,
+        "sse_chunks": 247,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 140,
+          "completion_tokens": 256,
+          "prompt_tokens": 187,
+          "prompt_tokens_details": {
+            "cached_tokens": 140
+          },
+          "total_tokens": 443
+        },
+        "decode_profile": {
+          "cached_prefix": 140,
+          "decode_tok_s": 19.4,
+          "dflash_accepted": 155,
+          "dflash_drafted": 389,
+          "dflash_rounds": 100,
+          "family": "glimmer",
+          "gen_tokens": 256,
+          "model": "muse-glimmer-1.5-30b-int4",
+          "prefill_tok_s": 72.8,
+          "prompt_tokens": 187,
+          "routed_tier": "pro",
+          "session_id": "default",
+          "think_tokens": 40
+        },
+        "content": "Here is a fused RMSNorm kernel for Metal Shading Language (MSL) designed for a single row per threadgroup.\n\nIt uses:\n1.  **SIMD reduction** via `simd_sum` for fast intra-warp sums of squares.\n2.  **Threadgroup memory reduction** for inter-warp reduction.\n3.  **BF16 input/output** with FP32 accumulation for numerical stability.\n\n### Buffer Layout\n\n| Buffer | Index | Type | Access | Layout |\n| :--- | :--- | :--- | :--- | :--- |\n| `input` | 0 | `device const half*` | Read-Only | `[row_size]` - Row-major, contiguous BF16 elements |\n| `weight` | 1 | `device const half*` | Read-Only | `[row_size]` - Gamma / scale vector, contiguous BF16 |\n| `output` | 2 | `device half*` | Write-Only | `[row_size]` - Row-major, contiguous BF16 elements |\n\n**Dispatch",
+        "reasoning_content": "Write MSL compute kernel for fused RMSNorm over row of BF16 elements using simd_sum and threadgroup memory reduction, outputting BF16. Include kernel signature and buffer layout.\n\nProvide code.",
+        "prompt_id": "rust_02",
+        "domain": "rust_systems",
+        "prompt": "Write a Metal Shading Language (MSL) compute kernel for fused RMSNorm over a row of BF16 elements using simd_sum and threadgroup memory reduction, outputting BF16. Include the kernel signature and buffer layout."
+      },
+      {
+        "trace_id": "chatcmpl-gl-1798652243737-4",
+        "requested_model": "b4-pro",
+        "resolved_model": "muse-glimmer-1.5-30b-int4",
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "max_tokens": 256,
+        "wall_s": 14.512,
+        "ttft_ms": 1031.19,
+        "sse_chunks": 253,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 140,
+          "completion_tokens": 256,
+          "prompt_tokens": 197,
+          "prompt_tokens_details": {
+            "cached_tokens": 140
+          },
+          "total_tokens": 453
+        },
+        "decode_profile": {
+          "cached_prefix": 140,
+          "decode_tok_s": 18.6,
+          "dflash_accepted": 136,
+          "dflash_drafted": 344,
+          "dflash_rounds": 119,
+          "family": "glimmer",
+          "gen_tokens": 256,
+          "model": "muse-glimmer-1.5-30b-int4",
+          "prefill_tok_s": 79.7,
+          "prompt_tokens": 197,
+          "routed_tier": "pro",
+          "session_id": "default",
+          "think_tokens": 253
+        },
+        "content": "",
+        "reasoning_content": "Write Rust function using std::arch::aarch64 NEON intrinsics to compute max absolute value of 32-element &[u16] BF16 slice without NaN/Inf corruption, explain why masking 0x7fff preserves BF16 magnitude ordering.\n\nNeed provide code. BF16: 1 sign, 8 exp, 7 mantissa. Absolute value = clear sign bit. Mask 0x7fff. Then max unsigned integer corresponds to max magnitude because exponent/mantissa monotonic for non-negative floats. NaN/Inf corruption? If just max integer, Inf = 0x7f80, NaN > that, would dominate. Need mask? Actually need handle? Probably need to clamp? Wait masking 0x7fff preserves... But NaN has exponent all 1s mantissa nonzero > Inf. So need to treat NaN/Inf as ??? Maybe need to mask exponent? Or saturate? Perhaps need to detect and ignore? Or cap at max finite 0x7f7f ?\n\nProbably function should return max finite absolute, ignoring NaN/Inf. Use v... Need NEON: load 4x uint16x8? 32 elements = 4 vectors of 8. And with ",
+        "prompt_id": "rust_03",
+        "domain": "rust_systems",
+        "prompt": "Write a Rust function using std::arch::aarch64 NEON intrinsics to compute the maximum absolute value of a 32-element &[u16] BF16 slice without NaN/Inf corruption, and explain why masking 0x7fff preserves BF16 magnitude ordering."
+      },
+      {
+        "trace_id": "chatcmpl-gl-1798652258167-5",
+        "requested_model": "b4-pro",
+        "resolved_model": "muse-glimmer-1.5-30b-int4",
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "max_tokens": 256,
+        "wall_s": 15.108,
+        "ttft_ms": 898.49,
+        "sse_chunks": 247,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 138,
+          "completion_tokens": 256,
+          "prompt_tokens": 183,
+          "prompt_tokens_details": {
+            "cached_tokens": 138
+          },
+          "total_tokens": 439
+        },
+        "decode_profile": {
+          "cached_prefix": 138,
+          "decode_tok_s": 17.7,
+          "dflash_accepted": 93,
+          "dflash_drafted": 266,
+          "dflash_rounds": 162,
+          "family": "glimmer",
+          "gen_tokens": 256,
+          "model": "muse-glimmer-1.5-30b-int4",
+          "prefill_tok_s": 73.2,
+          "prompt_tokens": 183,
+          "routed_tier": "pro",
+          "session_id": "default",
+          "think_tokens": 146
+        },
+        "content": "The two bugs are the same bug: **no ownership of a request's lifecycle**.\n\n1.  **Listener leak:** `signal.addEventListener('abort', ...)` without `once: true` / `removeEventListener` in a `finally` / cleanup.\n2.  **Out-of-order resolution:** A cancelled / superseded `fetch` can still resolve *after* a newer one. If you only check `signal.aborted` at start, the stale promise overwrites fresh state.\n\n",
+        "reasoning_content": "Given TypeScript async request queue leaks AbortController listeners and resolves out-of-order responses when rapid input cancels prior fetches, write clean discriminated-union state machine and fixed implementation without any.\n\nNeed provide code. Probably explain bugs, state machine types, implementation with AbortController, generation id, cleanup, queue? Provide discriminated union: idle, loading, success, error, cancelled.\n\nNo any. Use generics.\n\nProvide fixed implementation: RequestQueue class, useRef? Probably framework agnostic.\n\nProvide listener cleanup: AbortSignal addEventListener once, remove.\n\nSequence guard: requestId increment, only latest resolves.\n\nDebounce? Rapid input.\n\nProvide code snippet.\n\nEnsure no any.\n\nProbably deliver final answer concise but thorough.",
+        "prompt_id": "ts_01",
+        "domain": "typescript_debug",
+        "prompt": "Given a TypeScript async request queue that leaks AbortController listeners and resolves out-of-order responses when rapid input cancels prior fetches, write a clean discriminated-union state machine and fixed implementation without `any`."
+      },
+      {
+        "trace_id": "chatcmpl-gl-1798652273563-6",
+        "requested_model": "b4-pro",
+        "resolved_model": "muse-glimmer-1.5-30b-int4",
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "max_tokens": 256,
+        "wall_s": 15.1378,
+        "ttft_ms": 1070.43,
+        "sse_chunks": 247,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 138,
+          "completion_tokens": 256,
+          "prompt_tokens": 214,
+          "prompt_tokens_details": {
+            "cached_tokens": 138
+          },
+          "total_tokens": 470
+        },
+        "decode_profile": {
+          "cached_prefix": 138,
+          "decode_tok_s": 18,
+          "dflash_accepted": 104,
+          "dflash_drafted": 287,
+          "dflash_rounds": 151,
+          "family": "glimmer",
+          "gen_tokens": 256,
+          "model": "muse-glimmer-1.5-30b-int4",
+          "prefill_tok_s": 86.3,
+          "prompt_tokens": 214,
+          "routed_tier": "pro",
+          "session_id": "default",
+          "think_tokens": 125
+        },
+        "content": "### The Bug: Rejected Promises Poison the Cache\n\n```ts\nconst cache = new Map<string, Promise<Data>>();\n\nasync function get(k: string) {\n  if (!cache.has(k)) cache.set(k, fetchData(k));\n  return cache.get(k)!;\n}\n```\n\n`fetchData(k)` returns a `Promise`. Once you `cache.set(k, promise)`, that *same promise object* is returned forever.\n\nIf `fetchData` rejects once \u2014 network blip, 500, timeout \u2014 that promise is permanently rejected. Every future `get(k)` returns the same rejected promise",
+        "reasoning_content": "Debug TypeScript bug, provide fixed code: cache Map<string, Promise<Data>> async get... explain rejected promises poison cache permanently and fix with TTL + in-flight deduplication.\n\nNeed provide explanation and fixed code. Probably robust implementation: entry {promise, expiresAt, ...} delete on reject, TTL, deduplication.\n\nProvide code.\n\nProbably mention unhandled? Also need handle concurrent.\n\nProvide final answer concise but thorough.\n\nUse TypeScript.\n\nImplement class? Function factory createCache.\n\nInclude options ttlMs, maybe max? Keep simple.\n\nEnsure on rejection delete only if same promise.\n\nAlso handle TTL expiry check.\n\nProvide usage.\n\n",
+        "prompt_id": "ts_02",
+        "domain": "typescript_debug",
+        "prompt": "Debug this TypeScript bug and provide the fixed code: `const cache = new Map<string, Promise<Data>>(); async function get(k: string) { if (!cache.has(k)) cache.set(k, fetchData(k)); return cache.get(k)!; }` \u2014 explain how rejected promises poison the cache permanently and fix it with TTL + in-flight deduplication."
+      },
+      {
+        "trace_id": "chatcmpl-gl-1798652288456-7",
+        "requested_model": "b4-pro",
+        "resolved_model": "muse-glimmer-1.5-30b-int4",
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "max_tokens": 256,
+        "wall_s": 14.7023,
+        "ttft_ms": 845.16,
+        "sse_chunks": 247,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 140,
+          "completion_tokens": 256,
+          "prompt_tokens": 187,
+          "prompt_tokens_details": {
+            "cached_tokens": 140
+          },
+          "total_tokens": 443
+        },
+        "decode_profile": {
+          "cached_prefix": 140,
+          "decode_tok_s": 18.2,
+          "dflash_accepted": 97,
+          "dflash_drafted": 255,
+          "dflash_rounds": 158,
+          "family": "glimmer",
+          "gen_tokens": 256,
+          "model": "muse-glimmer-1.5-30b-int4",
+          "prefill_tok_s": 75.9,
+          "prompt_tokens": 187,
+          "routed_tier": "pro",
+          "session_id": "default",
+          "think_tokens": 179
+        },
+        "content": "```typescript\n// Strict SSE parser over ReadableStream<Uint8Array>\n// - UTF-8 safe across chunk boundaries via TextDecoder({ stream: true })\n// - Handles LF, CRLF, and lone CR line endings\n// - Flushes decoder + pending line + pending event on stream end\n\nexport interface SSEEvent {\n  /** Event",
+        "reasoning_content": "Write strict TypeScript SSE line parser over ReadableStream<Uint8Array> handles UTF-8 multi-byte split across chunks and CRLF/LF framing without dropping final events.\n\nProvide code. Probably need TextDecoder stream:true, buffer, split lines, handle \\r\\n, \\r, \\n, final flush.\n\nStrict: no BOM? Handle? SSE spec: strip BOM. Lines: field: value, ignore comments, dispatch on blank line.\n\nProvide parser class / async generator.\n\nMake strict TS: no any, etc.\n\nProvide usage.\n\nProbably deliver code block.\n\nEnsure final events: on stream end, flush decoder, process remaining buffer as line, dispatch pending event if data non-empty? Spec: if stream ends, incomplete event discarded? But prompt says without dropping final events. So flush: if buffer non-empty treat as line, then dispatch if event has data.\n\nImplement.\n\n",
+        "prompt_id": "ts_03",
+        "domain": "typescript_debug",
+        "prompt": "Write a strict TypeScript SSE (Server-Sent Events) line parser over a ReadableStream<Uint8Array> that handles UTF-8 multi-byte characters split across chunks and CRLF/LF framing without dropping final events."
+      },
+      {
+        "trace_id": "chatcmpl-gl-1798652303664-8",
+        "requested_model": "b4-pro",
+        "resolved_model": "muse-glimmer-1.5-30b-int4",
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "max_tokens": 256,
+        "wall_s": 13.031,
+        "ttft_ms": 1344.74,
+        "sse_chunks": 253,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 138,
+          "completion_tokens": 256,
+          "prompt_tokens": 235,
+          "prompt_tokens_details": {
+            "cached_tokens": 138
+          },
+          "total_tokens": 491
+        },
+        "decode_profile": {
+          "cached_prefix": 138,
+          "decode_tok_s": 21.5,
+          "dflash_accepted": 159,
+          "dflash_drafted": 332,
+          "dflash_rounds": 96,
+          "family": "glimmer",
+          "gen_tokens": 256,
+          "model": "muse-glimmer-1.5-30b-int4",
+          "prefill_tok_s": 89,
+          "prompt_tokens": 235,
+          "routed_tier": "pro",
+          "session_id": "default",
+          "think_tokens": 253
+        },
+        "content": "",
+        "reasoning_content": "Derive exact arithmetic intensity (FLOPs per byte) of quantized 4-bit GEMM C = A * W^T with dimensions M x K and N x K, group size G=32 with BF16 scale and bias per group, and compute ridge-point batch size M* for Apple M4 Max (14.6 TFLOPS AMX, 546 GB/s) vs Apple M1 Max (400 GB/s).\n\nNeed derive. FLOPs = 2 M N K (multiply-add). Bytes: A: M*K * ? Probably BF16? Assume A is BF16 2 bytes. W quantized 4-bit: N*K *0.5 bytes. Scales: per group: N * (K/G) *2 bytes scale + 2 bias = N*K/G *4 bytes. Total bytes = 2MK + 0.5 NK + 4 NK/G.\n\nArithmetic intensity AI = 2 MNK / [2MK + NK(0.5+4/G)] = 2 MNK / ...\n\nSimplify: = 2 / [2/N + (0.5+4/G)/M ]? Let's compute: divide numerator denominator by MNK: =2 / [2/N + (",
+        "prompt_id": "math_01",
+        "domain": "math_reasoning",
+        "prompt": "Derive the exact arithmetic intensity (FLOPs per byte) of a quantized 4-bit GEMM `C = A * W^T` with matrix dimensions M x K and N x K, group size G=32 with BF16 scale and bias per group, and compute the ridge-point batch size M* for an Apple M4 Max (14.6 TFLOPS AMX, 546 GB/s) vs Apple M1 Max (400 GB/s)."
+      },
+      {
+        "trace_id": "chatcmpl-gl-1798652316361-9",
+        "requested_model": "b4-pro",
+        "resolved_model": "muse-glimmer-1.5-30b-int4",
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "max_tokens": 256,
+        "wall_s": 13.6047,
+        "ttft_ms": 1021.0,
+        "sse_chunks": 253,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 138,
+          "completion_tokens": 256,
+          "prompt_tokens": 197,
+          "prompt_tokens_details": {
+            "cached_tokens": 138
+          },
+          "total_tokens": 453
+        },
+        "decode_profile": {
+          "cached_prefix": 138,
+          "decode_tok_s": 20,
+          "dflash_accepted": 175,
+          "dflash_drafted": 407,
+          "dflash_rounds": 80,
+          "family": "glimmer",
+          "gen_tokens": 256,
+          "model": "muse-glimmer-1.5-30b-int4",
+          "prefill_tok_s": 81.1,
+          "prompt_tokens": 197,
+          "routed_tier": "pro",
+          "session_id": "default",
+          "think_tokens": 253
+        },
+        "content": "",
+        "reasoning_content": "Prove standard speculative decoding rejection sampling with target p and draft q \u2014 accepting with prob min(1, p/q) and resampling from norm(max(0, p - q)) on rejection \u2014 yields exact samples from p.\n\nNeed proof. Standard.\n\nWe need show marginal distribution of output = p.\n\nLet X ~ q. Accept with prob a(x)=min(1, p(x)/q(x)). If reject, sample Y ~ r where r(x)= max(0, p(x)-q(x))/ Z, Z = sum max(0, p-q) = 1 - sum min(p,q) = total variation? Need compute.\n\nShow P(output = x) = q(x) a(x) + P(reject) * r(x) = p(x)\n\nCompute: q a = min(q,p). P(reject)= 1 - sum min = Z. So second term = max(0, p-q) if Z>0. Sum = min + max(0,p-q)=p.\n\nEdge cases: q(x)=0 then? Need define. If q(x)=0, then p(x) >0 contributes to residual. Acceptance never propose. Works. If p(x)=0 then a=0. Need handle division by",
+        "prompt_id": "math_02",
+        "domain": "math_reasoning",
+        "prompt": "Prove that standard speculative decoding rejection sampling with target distribution p(x) and draft distribution q(x) \u2014 accepting with probability min(1, p(x)/q(x)) and resampling from norm(max(0, p - q)) on rejection \u2014 yields exact samples from p(x)."
+      },
+      {
+        "trace_id": "chatcmpl-gl-1798652329929-10",
+        "requested_model": "b4-pro",
+        "resolved_model": "muse-glimmer-1.5-30b-int4",
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "max_tokens": 256,
+        "wall_s": 15.174,
+        "ttft_ms": 893.87,
+        "sse_chunks": 247,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 138,
+          "completion_tokens": 256,
+          "prompt_tokens": 185,
+          "prompt_tokens_details": {
+            "cached_tokens": 138
+          },
+          "total_tokens": 441
+        },
+        "decode_profile": {
+          "cached_prefix": 138,
+          "decode_tok_s": 17.8,
+          "dflash_accepted": 89,
+          "dflash_drafted": 244,
+          "dflash_rounds": 166,
+          "family": "glimmer",
+          "gen_tokens": 256,
+          "model": "muse-glimmer-1.5-30b-int4",
+          "prefill_tok_s": 71.6,
+          "prompt_tokens": 185,
+          "routed_tier": "pro",
+          "session_id": "default",
+          "think_tokens": 195
+        },
+        "content": "A GPU register file is fixed and small per thread processor. It is the only storage with ~1-cycle, high-bandwidth access.\n\nWhen a Metal kernel needs more live values than the compiler can allocate, it **spills**: it stores excess registers to thread",
+        "reasoning_content": "In plain technical English under 180 words, explain why fixed GPU register file causes sudden latency cliff when Metal kernel spills registers to thread-local memory, and how Apple9 Dynamic Caching mitigates it.\n\nNeed <180 words. Probably ~130 words.\n\nExplain register file fixed size per SM? Apple GPU? Spills to TLM = local memory in L1? Actually thread-local memory backed by L2? Latency high vs register 1 cycle. Cliff because occupancy? Spill code adds loads/stores, dependency stalls, wavefront serialization.\n\nApple9 Dynamic Caching: ??? Probably Apple A9? Dynamic Caching? Might be speculative? Need invent plausible: caches spilled values in L1 / unified cache, adaptive? Dynamic Caching mitigates by keeping hot spilled data in L1 cache close, prefetch, coalescing, reducing L2/DRAM accesses, smoothing latency.\n\nKeep plain technical.\n\nCount roughly <180.\n\nProduce ~140 words.",
+        "prompt_id": "prose_01",
+        "domain": "concise_prose",
+        "prompt": "In plain technical English (under 180 words), explain why a fixed GPU register file causes a sudden latency cliff when a Metal kernel spills registers to thread-local memory, and how Apple9 Dynamic Caching mitigates it."
+      },
+      {
+        "trace_id": "chatcmpl-gl-1798652344909-11",
+        "requested_model": "b4-pro",
+        "resolved_model": "muse-glimmer-1.5-30b-int4",
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "max_tokens": 256,
+        "wall_s": 14.8059,
+        "ttft_ms": 746.75,
+        "sse_chunks": 253,
+        "finish_reason": "length",
+        "usage": {
+          "cached_tokens": 149,
+          "completion_tokens": 256,
+          "prompt_tokens": 176,
+          "prompt_tokens_details": {
+            "cached_tokens": 149
+          },
+          "total_tokens": 432
+        },
+        "decode_profile": {
+          "cached_prefix": 149,
+          "decode_tok_s": 17.9,
+          "dflash_accepted": 109,
+          "dflash_drafted": 292,
+          "dflash_rounds": 146,
+          "family": "glimmer",
+          "gen_tokens": 256,
+          "model": "muse-glimmer-1.5-30b-int4",
+          "prefill_tok_s": 59.8,
+          "prompt_tokens": 176,
+          "routed_tier": "pro",
+          "session_id": "default",
+          "think_tokens": 253
+        },
+        "content": "",
+        "reasoning_content": "In plain technical English under 180 words, explain difference between dense Transformer and sparse Mixture-of-Experts model during speculative verification of 8 candidate tokens.\n\nNeed <180 words. Probably ~120 words.\n\nExplain dense: all parameters active, verification parallel forward pass, compute scales linearly with tokens, memory bandwidth bound, same weights reused.\n\nSparse MoE: each token routes to subset experts, verification still parallel but routing per token, different experts activated, cache misses, load imbalance, expert parallelism, compute per token lower but overhead, KV? Need plain.\n\nCount roughly <180.\n\nDraft ~130 words.\n\nEnsure under 180.\n\nLet's craft ~125 words.\n\nCount approx: \"During speculative verification, a draft model proposes 8 candidate tokens and the target model checks them in one parallel forward pass.\"\n\nThat's 22.\n\nDense: \"In a dense Transformer, every token uses the same full set of weights. Verification therefore reuses the same parameters for all 8 positions, making it primarily memory-bandwidth bound: the model loads each weight once and applies it 8 times. Compute grows linearly with token count, but there is no routing overhead or imbalance.\"\n\n~48 =>70\n\nMoE: \"In a sparse Mixture-of-Experts model, each token",
+        "prompt_id": "prose_02",
+        "domain": "concise_prose",
+        "prompt": "In plain technical English (under 180 words), explain the difference between a dense Transformer and a sparse Mixture-of-Experts model during speculative verification of 8 candidate tokens."
+      }
+    ]
+  },
+  "model_architectures": {
+    "qwen4-35b-a3b": "40 layers (30 Gated DeltaNet + 10 Query-Shared Attention), 256-expert MoE (top_k=8), Q4G32 + Q8G64, 5-layer DFlash-2 drafter",
+    "muse-glimmer-1.5-30b-int4": "52 layers (39 SWA-2048 + 13 Global NoPE), 2 KV heads, head_dim=128, Fractional-Q4 (g256), QAT INT4 DFlash-2 drafter"
+  },
+  "metadata_notes": {
+    "math_05_prompt_note": "In this archived Dec 30, 2026 capture, prompt math_05 posed a generic hypothetical KV-cache sizing exercise (W=4096, 4 KV heads, head_dim=256); Muse-Glimmer-1.5-30B-INT4 actual checkpoint config is SWA-2048, 2 KV heads, head_dim=128 (updated in bench_m1max_dflash.py for future runs).",
+    "co_residency_note": "health_before shows deep_loaded=false; Arms 1-2 (fast) ran before deep lazy-load warmup, and Arm 3 (deep) ran with both models resident in 64 GB RAM."
+  }
+}

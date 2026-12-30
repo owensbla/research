@@ -1,0 +1,56 @@
+use "figures/raster"
+
+pub action wall(row: i32, color: u32) {
+  let w = i32(Data.value[clamp(row, 0, 7)] * 1.05 + 0.5)
+  bar(292, 166 + 25 * row, w, color)
+}
+
+pub action render(t: i32) {
+  page()
+  ticks(292, 154, 105, 5, 174)
+  // High-effort wall times in chart order, using the visual-xray-to-wsp palette.
+  wall(0, 0xff646f00)
+  wall(1, 0xff9c5b38)
+  wall(2, 0xff9b7c4a)
+  wall(3, 0xffb29676)
+  wall(4, 0xff7e568a)
+  wall(5, 0xff897a6c)
+  wall(6, 0xff213bb6)
+  let stock = 292 + i32(Data.value[5] * 1.05 + 0.5)
+  for j in 0..17 {
+    rect(stock, 155 + 10 * j, 2, 5, 0xff412d15)
+  }
+  rect(40, 331, 1120, 2, 0xff897a6c)
+  // Follow-up control, with its own stock and Helium references.
+  ticks(292, 368, 105, 5, 25)
+  bar(292, 380, i32(Data.value[7] * 1.05 + 0.5), 0xff1274d1)
+  let ref = 292 + i32(Data.value[8] * 1.05 + 0.5)
+  let helium = 292 + i32(Data.value[9] * 1.05 + 0.5)
+  rect(ref - 2, 365, 4, 30, 0xff412d15)
+  rect(helium - 3, 365, 6, 30, 0xff646f00)
+  rect(478, 342, 6, 16, 0xff646f00)
+  rect(718, 342, 4, 16, 0xff412d15)
+  rect(40, 432, 1120, 1, 0xffbcc8ca)
+  rect(40, 484, 15, 15, 0xff646f00)
+  rect(424, 484, 15, 15, 0xff1274d1)
+  rect(809, 484, 15, 15, 0xff213bb6)
+  rect(659, 514, 260, 153, 0xffe2eee2)
+  rect(145, 578, 19, 19, 0xffe2eee2)
+  for k in 0..4 {
+    rect(119, 664 - k * 50, 1040, 1, 0xffbcc8ca)
+  }
+  // Three 52-layer curves after the ten wall times.
+  for i in 0..52 {
+    let x = 120 + i * 20
+    let a = i32(Data.value[10 + i] * 50000.0 + 0.5)
+    let b = i32(Data.value[62 + i] * 50000.0 + 0.5)
+    let c = i32(Data.value[114 + i] * 50000.0 + 0.5)
+    rect(x, 664 - a, 6, a, 0xff646f00)
+    rect(x + 6, 664 - b, 6, b, 0xff1274d1)
+    rect(x + 12, 664 - c, 6, c, 0xff213bb6)
+  }
+  scan(292, 157, 420, 168, t, 0, 25)
+  scan(292, 369, 420, 22, t, 25, 35)
+  scan(119, 613, 540, 53, t, 35, 65)
+  scan(659, 518, 500, 148, t, 65, 100)
+}

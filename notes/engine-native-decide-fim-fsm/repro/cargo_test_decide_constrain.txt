@@ -1,0 +1,33 @@
+=== cargo test -p b4 decide -- --nocapture ===
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/main.rs (target/debug/deps/b4-4db3e800779016a2)
+
+running 3 tests
+test decide::tests::format_decide_text_renders_compact_summary ... ok
+test decide::tests::parse_decide_args_handles_questions_choices_and_errors ... ok
+test decide::tests::parse_questions_source_supports_json_array_and_jsonl ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 52 filtered out; finished in 0.00s
+
+
+=== cargo test -p b4d constrain -- --nocapture ===
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/main.rs (target/debug/deps/b4d-1e667250e4a42c28)
+
+running 3 tests
+test constrain::tests::test_path_traversal_and_other_tools_rejected ... ok
+test constrain::tests::test_json_ts_escapes_and_mask_top_candidates ... ok
+test constrain::tests::test_xml_multiline_rust_and_split_close ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 136 filtered out; finished in 0.00s
+
+
+=== cargo test -p b4d decide -- --nocapture ===
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/main.rs (target/debug/deps/b4d-1e667250e4a42c28)
+
+running 1 test
+test tests::test_symmetric_decide_order_debiasing ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 138 filtered out; finished in 0.00s
+

@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "live_review_pack_cpu": {
+    "b4": {
+      "range": "HEAD~5...HEAD",
+      "provenance_note": "Captured 2026-12-30 on owensbla/b4 (moving 5-commit range; verify_p4_cpu.sh now records exact base_commit/head_commit SHAs on fresh runs).",
+      "runs_ms": [
+        494.37,
+        578.04,
+        433.84
+      ],
+      "median_ms": 494.37,
+      "packet_chars": 36664,
+      "changed_symbol_lines": 63,
+      "repo_source_files": 4651,
+      "repo_raw_source_bytes": 297691393
+    },
+    "hull": {
+      "range": "HEAD~5...HEAD",
+      "provenance_note": "Captured 2026-12-30 on hull (moving 5-commit range; verify_p4_cpu.sh now records exact base_commit/head_commit SHAs on fresh runs).",
+      "runs_ms": [
+        262.72,
+        254.65,
+        256.46
+      ],
+      "median_ms": 256.46,
+      "packet_chars": 37112,
+      "changed_symbol_lines": 86,
+      "repo_source_files": 844,
+      "repo_raw_source_bytes": 10439825
+    }
+  },
+  "archived_b4i_artifacts": {
+    "b4_lab_engine": {
+      "path": "<runs>/repo_index/b4.b4i",
+      "bytes": 396995,
+      "kib": 387.69,
+      "mib": 0.379
+    },
+    "hull": {
+      "path": "<runs>/repo_index/hull.b4i",
+      "bytes": 1074281,
+      "kib": 1049.1,
+      "mib": 1.025,
+      "raw_source_bytes": 10439825,
+      "compression_ratio_vs_raw_source": 9.72
+    }
+  },
+  "raw_json_checks": {
+    "archived_compaction_8x_deltas_unweighted_vs_am_ratio": 66456.5,
+    "archived_compaction_8x_recency_vs_am_ratio": 1777711.6,
+    "archived_track1a_b4g_exact_recall": "1/30",
+    "archived_b4i_exact_recall": {
+      "top1": 22,
+      "top5": 29,
+      "top12": 30,
+      "total": 30,
+      "mean_query_ms": 0.872
+    },
+    "archived_multiturn_20": {
+      "blind_solve_rate": 0.6,
+      "b4i_solve_rate": 0.95,
+      "b4i_turn1_solved": 10,
+      "explore_calls_delta_pct": -73.2
+    },
+    "archived_multiturn_16_capped": {
+      "fast_blind": 0.5625,
+      "fast_b4i": 0.9375,
+      "deep_blind": 0.625,
+      "deep_b4i": 0.8125,
+      "fast_explore_calls_delta_pct": -63.6
+    },
+    "archived_multiturn_16_uncapped": {
+      "fast_blind_solve_rate": 1.0,
+      "fast_b4i_solve_rate": 1.0,
+      "fast_blind_wall_s": 226.9,
+      "fast_b4i_wall_s": 93.2,
+      "fast_blind_tokens": 311404,
+      "fast_b4i_tokens": 127302,
+      "deep_blind_solve_rate": 0.6875,
+      "deep_b4i_solve_rate": 0.875,
+      "deep_blind_tokens": 5601021,
+      "deep_b4i_tokens": 7236913
+    },
+    "archived_b4c_hybrid_qsa_footprint_delta_pct": -58.5,
+    "archived_b4i_zero_invented_symbols": true
+  }
+}

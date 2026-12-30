@@ -1,0 +1,26 @@
+use "figures/raster"
+
+pub action render(t: i32) {
+  page()
+  rect(40, 175, 16, 16, 0xffb16942)
+  rect(40, 201, 16, 16, 0xff974670)
+  ticks(229, 203, 125, 5, 141)
+  for i in 0..2 {
+    let y = 235 + 68 * i
+    bar(229, y, i32(Data.value[i * 2] * 0.50 + 0.5), 0xffb16942)
+    bar(229, y + 27, i32(Data.value[i * 2 + 1] * 0.50 + 0.5), 0xff974670)
+  }
+  rect(40, 358, 1120, 1, 0xffbcc8ca)
+  rect(600, 380, 1, 306, 0xffbcc8ca)
+  ticks(208, 480, 72, 5, 156)
+  ticks(782, 480, 72, 5, 156)
+  for i in 0..4 {
+    let y = 500 + i * 40
+    let c = select(0xffb16942, 0xff768600, i == 3)
+    bar(208, y, i32(Data.value[4 + i] * 1.8 + 0.5), c)
+    bar(782, y, i32(Data.value[8 + i] * 1.8 + 0.5), 0xffb16942)
+  }
+  scan(229, 204, 500, 140, t, 0, 46)
+  scan(208, 482, 288, 152, t, 46, 73)
+  scan(782, 482, 288, 152, t, 73, 100)
+}

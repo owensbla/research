@@ -1,0 +1,22 @@
+{
+  "name": "Muse-Glimmer-1.5-30B-Thinkingless",
+  "adapter_id": "eg_soft_med_35",
+  "base_model": "meta-models/Muse-Glimmer-1.5-30B",
+  "method": "Effort-Gated Thinkingless Weight-Space Programming (zero gradient steps)",
+  "r": 1,
+  "lora_alpha": 1,
+  "num_sites": 11,
+  "sites": [
+    "base_model.model.language_model.layers.11.self_attn.o_proj",
+    "base_model.model.language_model.layers.15.self_attn.o_proj",
+    "base_model.model.language_model.layers.19.self_attn.o_proj",
+    "base_model.model.language_model.layers.23.self_attn.o_proj",
+    "base_model.model.language_model.layers.27.self_attn.o_proj",
+    "base_model.model.language_model.layers.3.self_attn.o_proj",
+    "base_model.model.language_model.layers.31.self_attn.o_proj",
+    "base_model.model.language_model.layers.35.self_attn.o_proj",
+    "base_model.model.language_model.layers.39.self_attn.o_proj",
+    "base_model.model.language_model.layers.51.self_attn.gate_proj",
+    "base_model.model.language_model.layers.7.self_attn.o_proj"
+  ]
+}

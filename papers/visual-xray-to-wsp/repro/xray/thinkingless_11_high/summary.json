@@ -1,0 +1,54 @@
+[
+  {
+    "id": "logic_01_knights",
+    "category": "reasoning_logic",
+    "effort": "high",
+    "adapter": "thinkingless_11",
+    "max_tokens": 1536,
+    "wall_s": 53.461,
+    "n_frames": 737,
+    "prompt_tokens": 262,
+    "eom_steps": [
+      673
+    ],
+    "msg_steps": [
+      2,
+      678
+    ],
+    "boundary_step": 678,
+    "trunc": false,
+    "passed": true,
+    "expected": "Alice=L, Bob=T, Carol=L",
+    "think_chars": 2291,
+    "answer_text": "Alice's statement requires Alice and Bob to have opposite types, and Bob's requires Bob and Carol to have opposite types, so Alice and Carol have the same type. Only Alice=L, Bob=T, Carol=L also satisfies Carol's statement.\n\nFINAL: Alice=L, Bob=T, Carol=L",
+    "think_preview": "Three engineers \u2014 Alice, Bob, and Carol \u2014 are each either a Truth-Teller (T) who always tells the truth, or a Liar (L) who always lies.\n- Alice says: 'Bob is a Liar.'\n- Bob says: 'Carol is a Liar.'\n- Carol says: 'Alice and Bob are both Liars.'\nDetermine each person's type. End with a final line of t",
+    "stderr": "[b4d] loaded Muse-Glimmer-1.5 (52 layers: 39 SWA-2048 + 13 Global NoPE, H=6656, V=202048, fractional_q4 g256) in 17102 ms\n[b4d] loaded LoRA adapter 'thinkingless_11' (family=glimmer, r=1, alpha=1, scale=1.000, 11 modules, 0.2 MB) in 1.4 ms\n[b4d] glimmer prompt tokens: 262\n[b4d] wrote Glimmer X-Ray (737 frames x 52 layers) -> ./repro/xray/thinkingless_11_high/logic_01_knights_xray.json\n[b4d] glimmer prefill: 262 tok in 1.66s (157.9 tok/s) | decode: 737 tok in 34.49s (21.4 tok/s)",
+    "xray_path": "logic_01_knights_xray.json"
+  },
+  {
+    "id": "math_01_modexp",
+    "category": "math_algorithmic",
+    "effort": "high",
+    "adapter": "thinkingless_11",
+    "max_tokens": 1536,
+    "wall_s": 24.925,
+    "n_frames": 481,
+    "prompt_tokens": 192,
+    "eom_steps": [
+      471
+    ],
+    "msg_steps": [
+      2,
+      476
+    ],
+    "boundary_step": 476,
+    "trunc": false,
+    "passed": true,
+    "expected": "29",
+    "think_chars": 1212,
+    "answer_text": "FINAL: 29",
+    "think_preview": "Compute exact remainder of 3^2026 divided by 100 (i.e. 3^2026 mod 100). End with:\nFINAL: <integer>\n\nWe need compute 3^2026 mod 100.\n\nWe can use Euler theorem: phi(100)=40. gcd(3,100)=1. So 3^40 \u22611 mod100. 2026 mod 40 = 2026 - 2000 =26. 40*50=2000. So 2026 = 40*50 +26. So 3^2026 \u2261 3^26 mod100.\n\nCompu",
+    "stderr": "[b4d] loaded Muse-Glimmer-1.5 (52 layers: 39 SWA-2048 + 13 Global NoPE, H=6656, V=202048, fractional_q4 g256) in 1513 ms\n[b4d] loaded LoRA adapter 'thinkingless_11' (family=glimmer, r=1, alpha=1, scale=1.000, 11 modules, 0.2 MB) in 0.3 ms\n[b4d] glimmer prompt tokens: 192\n[b4d] wrote Glimmer X-Ray (481 frames x 52 layers) -> ./repro/xray/thinkingless_11_high/math_01_modexp_xray.json\n[b4d] glimmer prefill: 192 tok in 0.92s (208.4 tok/s) | decode: 481 tok in 22.31s (21.6 tok/s)",
+    "xray_path": "math_01_modexp_xray.json"
+  }
+]

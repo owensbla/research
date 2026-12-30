@@ -1,0 +1,59 @@
+// Packed little-endian RGBA, 1200 by 720. Inputs are measurements in chart order.
+hull Frame[864000] {
+  rgba: [864000]u32
+}
+hull Data[166] {
+  value: [166]f32
+}
+pub action rect(x: i32, y: i32, w: i32, h: i32, c: u32) {
+  for j in 0..clamp(h, 0, 720) {
+    for i in 0..clamp(w, 0, 1200) {
+      Frame.rgba[clamp((y + j) * 1200 + x + i, 0, 863999)] = c
+    }
+  }
+}
+pub action page() {
+  rect(0, 0, 1200, 720, 0xfff4f9fa)
+  rect(40, 96, 1120, 2, 0xff412d15)
+}
+pub action ticks(x: i32, y: i32, step: i32, n: i32, h: i32) {
+  for i in 0..clamp(n, 0, 10) {
+    rect(x + step * i, y, 2, h, 0xffd8dfdf)
+  }
+}
+pub action bar(x: i32, y: i32, w: i32, c: u32) {
+  rect(x, y - 9, w, 18, c)
+}
+
+// Sweep a common scale across all rows in a comparison. The print pass
+// (t = -1) never enters a scan interval.
+pub action scan(x: i32, y: i32, w: i32, h: i32, t: i32, start: i32, end: i32) {
+  if t >= start and t < end {
+    let p = x + w * (t - start) / max(1, end - start)
+    // Keep the endpoint visible while the sweep reveals each series.
+    for j in 0..clamp(h, 0, 720) {
+      for i in 0..clamp(x + w - p, 0, 1200) {
+        let k = clamp((y + j) * 1200 + p + i, 0, 863999)
+        let c = Frame.rgba[k]
+        if c == 0xff768600 or c == 0xff646f00 {
+          Frame.rgba[k] = 0xffb8cba1
+        }
+        if c == 0xff3250d6 or c == 0xff213bb6 {
+          Frame.rgba[k] = 0xff9db3ed
+        }
+        if c == 0xff974670 {
+          Frame.rgba[k] = 0xffdbc4ce
+        }
+        if c == 0xff1274d1 {
+          Frame.rgba[k] = 0xff99c4ef
+        }
+        if c == 0xffb16942 or c == 0xff9c5b38 {
+          Frame.rgba[k] = 0xffd8bfa7
+        }
+      }
+    }
+    rect(p, y, 2, h, 0xff412d15)
+    rect(p - 3, y - 4, 8, 6, 0xff412d15)
+    rect(p - 3, y + h - 2, 8, 6, 0xff412d15)
+  }
+}
